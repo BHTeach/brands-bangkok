@@ -171,13 +171,16 @@
             <div class="py-1 divide-y divide-slate-100 dark:divide-slate-800">
               <button onclick="jumpToSimTime(9, 0)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:00 Start</span><span class="text-xs font-mono-time text-slate-500">INIT</span></button>
               <button onclick="jumpToSimTime(9, 4, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:05 Music Query</span><span class="text-xs font-mono-time text-slate-500">T-09:05</span></button>
+              <button onclick="jumpToSimTime(9, 7, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:08 Email from Manager (Out)</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">EMAIL</span></button>
               <button onclick="jumpToSimTime(9, 9, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:10 Coffee Query</span><span class="text-xs font-mono-time text-slate-500">T-09:10</span></button>
               <button onclick="jumpToSimTime(9, 14, 55)" class="w-full text-left px-4 py-2.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:15 Cedar Lock</span><span class="text-xs font-mono-time font-black text-rose-600 dark:text-rose-400">CRITICAL</span></button>
               <button onclick="jumpToSimTime(9, 21, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:22 Badge Layout</span><span class="text-xs font-mono-time text-slate-500">T-09:22</span></button>
               <button onclick="jumpToSimTime(9, 24, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:25 Oak/Pine AV Notice</span><span class="text-xs font-mono-time text-slate-500">T-09:25</span></button>
+              <button onclick="jumpToSimTime(9, 25, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:26 Email from Manager (Back)</span><span class="text-xs font-mono-time font-black text-blue-600 dark:text-cyan-400">EMAIL</span></button>
               <button onclick="jumpToSimTime(9, 29, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:30 Early Guests</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">ALERT</span></button>
               <button onclick="jumpToSimTime(9, 31, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:32 Client Request</span><span class="text-xs font-mono-time font-black text-blue-600 dark:text-cyan-400">INFO</span></button>
               <button onclick="jumpToSimTime(9, 34, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:35 Table Setup Dilemma</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">ALERT</span></button>
+              <button onclick="jumpToSimTime(9, 39, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:40 Email from Manager (Going Out)</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">EMAIL</span></button>
               <button onclick="jumpToSimTime(9, 44, 55)" class="w-full text-left px-4 py-2.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:45 Crowd Surge</span><span class="text-xs font-mono-time font-black text-rose-600 dark:text-rose-400">URGENT</span></button>
               <button onclick="jumpToSimTime(9, 46, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:47 VIP Seating</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">ALERT</span></button>
               <button onclick="jumpToSimTime(9, 49, 55)" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:50 Handover &amp; Debrief</span><span class="text-xs font-mono-time font-black text-emerald-600 dark:text-emerald-400">FINAL</span></button>
@@ -406,13 +409,16 @@
     // Trigger checkpoints (all timestamps defined)
     const incidents = {
       t0905: { triggered: false, time: 9 * 3600 + 5 * 60 },
+      t0908: { triggered: false, time: 9 * 3600 + 8 * 60 },
       t0910: { triggered: false, time: 9 * 3600 + 10 * 60 },
       t0915: { triggered: false, time: 9 * 3600 + 15 * 60 },
       t0922: { triggered: false, time: 9 * 3600 + 22 * 60 },
       t0925: { triggered: false, time: 9 * 3600 + 25 * 60 },
+      t0926: { triggered: false, time: 9 * 3600 + 26 * 60 },
       t0930: { triggered: false, time: 9 * 3600 + 30 * 60 },
       t0932: { triggered: false, time: 9 * 3600 + 32 * 60 },
       t0935: { triggered: false, time: 9 * 3600 + 35 * 60 },
+      t0940: { triggered: false, time: 9 * 3600 + 40 * 60 },
       t0945: { triggered: false, time: 9 * 3600 + 45 * 60 },
       t0947: { triggered: false, time: 9 * 3600 + 47 * 60 },
       t0950: { triggered: false, time: 9 * 3600 + 50 * 60 }
@@ -1116,6 +1122,17 @@
           showToast("09:05 Notice: Reception music query!", "info");
         }
 
+        // 09:08: Email from Manager (Out of Office)
+        if (simSeconds >= incidents.t0908.time && !incidents.t0908.triggered) {
+          incidents.t0908.triggered = true;
+          const tag = "09:08 &bull; EMAIL FROM MANAGER";
+          const msg = "Sorry, I have to leave the office for a while. Back around 9:20";
+
+          triggerDominatingBroadcast(tag, msg, 'warning');
+          addFeedItem(tag, msg, "border-amber-500", "text-amber-900 dark:text-amber-300", "bg-amber-50 dark:bg-amber-950/35");
+          showToast("09:08 Email from Manager: Leaving the office.", "info");
+        }
+
         // 09:10: Catering Query
         if (simSeconds >= incidents.t0910.time && !incidents.t0910.triggered) {
           incidents.t0910.triggered = true;
@@ -1168,6 +1185,17 @@
           showToast("09:25 Alert: Oak & Pine AV notice!", "info");
         }
 
+        // 09:26: Email from Manager (Back in Office)
+        if (simSeconds >= incidents.t0926.time && !incidents.t0926.triggered) {
+          incidents.t0926.triggered = true;
+          const tag = "09:26 &bull; EMAIL FROM MANAGER";
+          const msg = "FYI I'm back in the office.";
+
+          triggerDominatingBroadcast(tag, msg, 'info');
+          addFeedItem(tag, msg, "border-blue-600 dark:border-cyan-400", "text-blue-900 dark:text-cyan-300", "bg-blue-50 dark:bg-cyan-950/30");
+          showToast("09:26 Email from Manager: Back in the office.", "info");
+        }
+
         // 09:30: Early Guests
         if (simSeconds >= incidents.t0930.time && !incidents.t0930.triggered) {
           incidents.t0930.triggered = true;
@@ -1205,6 +1233,17 @@
           addFeedItem(tag, msg, "border-amber-500", "text-amber-900 dark:text-amber-300", "bg-amber-50 dark:bg-amber-950/35");
           updateAllCardsVisibility();
           showToast("09:35 Alert: Table setup dilemma!", "info");
+        }
+
+        // 09:40: Email from Manager (Going Out Again)
+        if (simSeconds >= incidents.t0940.time && !incidents.t0940.triggered) {
+          incidents.t0940.triggered = true;
+          const tag = "09:40 &bull; EMAIL FROM MANAGER";
+          const msg = "I have to go out again in a minute. Any final issues?";
+
+          triggerDominatingBroadcast(tag, msg, 'warning');
+          addFeedItem(tag, msg, "border-amber-500", "text-amber-900 dark:text-amber-300", "bg-amber-50 dark:bg-amber-950/35");
+          showToast("09:40 Email from Manager: Going out again soon.", "info");
         }
 
         // 09:45: Reception Crowd Surge
