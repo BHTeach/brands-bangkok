@@ -6,28 +6,35 @@
   <title>Northbridge Events &bull; Workshop Operations Portal</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    :root {
-      --glow-blue: rgba(56, 189, 248, 0.35);
-      --glow-amber: rgba(245, 158, 11, 0.35);
-      --glow-rose: rgba(244, 63, 94, 0.4);
-      --glow-emerald: rgba(16, 185, 129, 0.35);
+    /* Crisp projector-friendly typography & scrollbars */
+    html, body {
+      overflow-x: hidden;
+      overflow-y: auto;
+      height: auto;
+      min-height: 100vh;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #060913;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.28) 0%, transparent 60%),
-        radial-gradient(circle at 10% 30%, rgba(14, 165, 233, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 70%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
-        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
     }
     h1, h2, h3, .font-heading {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -35,190 +42,145 @@
     .font-mono-time {
       font-family: 'JetBrains Mono', monospace;
     }
-    
-    /* Sleek Custom Scrollbars */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-    /* Tactical HUD Glass Panel */
-    .hud-panel {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(11, 17, 32, 0.92) 100%);
-      border: 1px solid rgba(51, 65, 85, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-    .hud-panel-glow {
-      box-shadow: 0 0 25px -5px var(--glow-blue), 0 10px 30px -5px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
+    /* High-visibility scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
 
-    html, body {
-      overflow-x: hidden;
-      overflow-y: auto;
-      height: auto;
-      min-height: 100vh;
-    }
-
-    /* Ambient Pulses & Scanline */
-    @keyframes sweepGlow {
-      0% { transform: translateY(-100%); opacity: 0; }
-      50% { opacity: 0.15; }
-      100% { transform: translateY(1000%); opacity: 0; }
-    }
-    .scanline-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 30;
-    }
-    .scanline-overlay::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 120px;
-      background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.08), transparent);
-      animation: sweepGlow 8s infinite linear;
-      pointer-events: none;
-    }
-    
-    /* Countdown Bar in Broadcast Overlay */
-    @keyframes countdownBar {
-      from { width: 100%; }
-      to { width: 0%; }
-    }
-    .animate-progress-drain {
-      animation: countdownBar 7s linear forwards;
-    }
+    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200 pb-20">
-  <div class="scanline-overlay"></div>
+<body class="bg-[#f1f5f9] dark:bg-[#020617] text-[#0f172a] dark:text-[#f8fafc] min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-16 transition-colors duration-200">
 
-  <!-- FULL SCREEN DOMINATING INCIDENT BROADCAST OVERLAY -->
-  <div id="broadcastOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-xl transition-all duration-500 opacity-0 pointer-events-none scale-95">
-    <div id="broadcastCard" class="relative w-full max-w-3xl hud-panel rounded-3xl p-6 sm:p-10 border-2 transition-all duration-500 shadow-[0_0_80px_rgba(0,0,0,0.9)] overflow-hidden">
-      
-      <!-- Top Neon Status Bar -->
-      <div class="flex items-center justify-between border-b border-slate-700/80 pb-4 mb-6">
+  <!-- FULL SCREEN DOMINATING INCIDENT BROADCAST OVERLAY (Manual Dismiss Only) -->
+  <div id="broadcastOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-slate-950/85 transition-all duration-300 opacity-0 pointer-events-none scale-95">
+    <div id="broadcastCard" class="relative w-full max-w-4xl bg-white dark:bg-[#0f172a] rounded-3xl p-8 sm:p-12 border-4 border-blue-600 transition-all duration-300 shadow-2xl overflow-hidden">
+
+      <!-- Top Status Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 dark:border-slate-700 pb-5 mb-6">
         <div class="flex items-center space-x-3">
-          <span class="relative flex h-3.5 w-3.5">
-            <span id="broadcastPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span id="broadcastDot" class="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-500 shadow-md shadow-cyan-500"></span>
+          <span class="relative flex h-4 w-4 shrink-0">
+            <span id="broadcastPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
+            <span id="broadcastDot" class="relative inline-flex rounded-full h-4 w-4 bg-blue-600"></span>
           </span>
-          <span class="text-xs sm:text-sm font-black uppercase tracking-[0.25em] text-cyan-400 font-mono-time">
+          <span id="broadcastBannerLabel" class="text-xs sm:text-base font-black uppercase tracking-[0.2em] text-blue-700 dark:text-cyan-400 font-mono-time">
             EMERGENCY SIMULATION BROADCAST // INCOMING TRANSMISSION
           </span>
         </div>
-        <span id="broadcastTime" class="font-mono-time text-xs sm:text-sm font-bold px-3 py-1 bg-slate-800/90 text-cyan-300 rounded-lg border border-slate-700">
+        <span id="broadcastTime" class="font-mono-time text-base sm:text-xl font-black px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-cyan-300 rounded-xl border-2 border-slate-300 dark:border-slate-600">
           09:00:00
         </span>
       </div>
 
       <!-- Center Big Content -->
-      <div class="space-y-4 my-2">
-        <div id="broadcastTag" class="text-xs sm:text-sm font-black uppercase tracking-wider text-cyan-400 bg-cyan-500/10 inline-block px-3.5 py-1.5 rounded-lg border border-cyan-500/30">
+      <div class="space-y-5 my-2">
+        <div id="broadcastTag" class="text-sm sm:text-base font-black uppercase tracking-wider text-blue-800 dark:text-cyan-300 bg-blue-100 dark:bg-cyan-950 inline-block px-4 py-2 rounded-xl border-2 border-blue-300 dark:border-cyan-500">
           NOTICE
         </div>
-        <h2 id="broadcastHeading" class="text-xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+        <h2 id="broadcastHeading" class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
           New Incident Reported
         </h2>
-        <div id="broadcastMessage" class="text-base sm:text-xl text-slate-200 leading-relaxed font-normal bg-slate-800/40 p-4 sm:p-6 rounded-2xl border border-slate-700/60 shadow-inner">
+        <div id="broadcastMessage" class="text-xl sm:text-3xl text-slate-900 dark:text-slate-100 leading-relaxed font-semibold bg-slate-100 dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border-2 border-slate-300 dark:border-slate-700">
           ...
         </div>
       </div>
 
-      <!-- Action Footer & Progress Countdown -->
-      <div class="mt-8 pt-5 border-t border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-center space-x-3 text-xs text-slate-400">
-          <span class="inline-block w-2 h-2 rounded-full bg-slate-500"></span>
-          <span>Auto-collapsing into Live Feed</span>
+      <!-- Action Footer (Manual Dismiss) -->
+      <div class="mt-8 pt-6 border-t-2 border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center space-x-2.5 text-sm font-semibold text-slate-600 dark:text-slate-400">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+          <span>Click OK or press Escape when the class is ready to continue</span>
         </div>
 
-        <button onclick="dismissBroadcastNow()" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black px-8 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide uppercase shadow-lg shadow-cyan-500/25 active:scale-95 transition flex items-center justify-center cursor-pointer">
+        <button onclick="dismissBroadcastNow()" class="bg-blue-600 hover:bg-blue-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-black px-12 py-4 rounded-2xl text-base sm:text-lg tracking-wide uppercase shadow-lg active:scale-95 transition flex items-center justify-center cursor-pointer">
           <span>OK</span>
         </button>
-      </div>
-
-      <!-- Progress Drain Bar -->
-      <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-slate-800">
-        <div id="broadcastProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500"></div>
       </div>
 
     </div>
   </div>
 
-  <!-- TOP BAR: BRAND, GROUP COUNT SWITCHER, CLOCK CONTROLLER -->
-  <header class="hud-panel sticky top-0 z-40 px-4 py-3 sm:px-8 border-b border-slate-800 shadow-2xl">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-      
+  <!-- TOP BAR: BRAND, GROUP COUNT SWITCHER, THEME TOGGLE, CLOCK CONTROLLER -->
+  <header class="bg-white dark:bg-[#0f172a] sticky top-0 z-40 px-4 py-3 sm:px-6 border-b-2 border-[#cbd5e1] dark:border-[#334155] shadow-md transition-colors duration-200">
+    <div class="max-w-[98vw] mx-auto flex flex-wrap items-center justify-between gap-4">
+
       <!-- Company Brand Title -->
       <div class="flex items-center space-x-3.5">
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg shadow-blue-500/30 border border-white/20">
+        <div class="relative w-12 h-12 rounded-2xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-xl shadow-sm border-2 border-blue-800 dark:border-blue-500">
           N
-          <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+          <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
         </div>
         <div>
           <div class="flex items-center space-x-2">
-            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-cyan-400">Northbridge Events</span>
+            <span class="text-xs font-black uppercase tracking-[0.18em] text-blue-700 dark:text-cyan-400">Northbridge Events</span>
           </div>
-          <h1 class="text-sm sm:text-base font-black text-white leading-tight tracking-tight">VIP Business Workshop &bull; Live Control</h1>
+          <h1 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight tracking-tight">VIP Business Workshop &bull; Live Control</h1>
         </div>
       </div>
 
-      <!-- Center: Active Teams Selector (1 - 4 Groups) -->
-      <div class="flex items-center space-x-1.5 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800 text-xs shadow-inner">
-        <span class="text-slate-400 font-black px-2.5 uppercase text-[10px] tracking-wider">Active Teams:</span>
-        <button onclick="setGroupCount(1)" id="grpBtn-1" class="px-3 py-1 rounded-lg font-bold transition text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">1</button>
-        <button onclick="setGroupCount(2)" id="grpBtn-2" class="px-3 py-1 rounded-lg font-bold transition text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">2</button>
-        <button onclick="setGroupCount(3)" id="grpBtn-3" class="px-3 py-1 rounded-lg font-bold transition text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">3</button>
-        <button onclick="setGroupCount(4)" id="grpBtn-4" class="px-3 py-1 rounded-lg font-bold transition bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md shadow-blue-600/30 border border-cyan-400/30 cursor-pointer">4</button>
+      <!-- Center: Active Teams Selector (1 - 4 Groups) + Light/Dark Toggle -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-xl border-2 border-slate-300 dark:border-slate-700 text-sm">
+          <span class="text-slate-700 dark:text-slate-300 font-extrabold px-2.5 uppercase text-xs tracking-wider">Active Teams:</span>
+          <button onclick="setGroupCount(1)" id="grpBtn-1" class="px-3.5 py-1.5 rounded-lg font-black transition cursor-pointer">1</button>
+          <button onclick="setGroupCount(2)" id="grpBtn-2" class="px-3.5 py-1.5 rounded-lg font-black transition cursor-pointer">2</button>
+          <button onclick="setGroupCount(3)" id="grpBtn-3" class="px-3.5 py-1.5 rounded-lg font-black transition cursor-pointer">3</button>
+          <button onclick="setGroupCount(4)" id="grpBtn-4" class="px-3.5 py-1.5 rounded-lg font-black transition cursor-pointer">4</button>
+        </div>
+
+        <!-- High-Contrast Light / Dark Mode Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm font-black uppercase tracking-wider transition cursor-pointer shadow-xs" title="Switch between High-Contrast Light and Dark Mode">
+          <span id="themeToggleIcon" class="text-base leading-none">🌙</span>
+          <span id="themeToggleText">Dark Mode</span>
+        </button>
       </div>
 
       <!-- Right: Simulation Clock & Playback -->
-      <div class="flex items-center space-x-2 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800 shadow-inner">
-        
-        <!-- Clock Display -->
-        <div class="px-4 py-1 bg-slate-900 border border-cyan-500/30 rounded-lg text-center shadow-inner relative overflow-hidden group">
-          <div class="absolute inset-0 bg-cyan-500/5 group-hover:bg-cyan-500/10 transition"></div>
-          <span class="text-[9px] uppercase font-black text-cyan-400/80 tracking-widest block leading-none relative z-10">Current Time</span>
-          <span id="simClockDisplay" class="font-mono-time text-base sm:text-xl font-black text-cyan-300 tracking-wider relative z-10 drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]">
+      <div class="flex flex-wrap items-center gap-2.5 bg-slate-100 dark:bg-slate-950 p-2 rounded-2xl border-2 border-slate-300 dark:border-slate-700">
+
+        <!-- Large Projector Clock Display -->
+        <div class="px-4 py-1.5 bg-white dark:bg-slate-900 border-2 border-blue-600 dark:border-cyan-500 rounded-xl text-center">
+          <span class="text-[10px] uppercase font-black text-blue-700 dark:text-cyan-400 tracking-widest block leading-none mb-0.5">Current Time</span>
+          <span id="simClockDisplay" class="font-mono-time text-2xl sm:text-4xl font-black text-slate-900 dark:text-cyan-300 tracking-wider leading-none block">
             09:00:00
           </span>
         </div>
 
         <!-- Play/Pause -->
-        <button id="togglePlayBtn" onclick="toggleSimulation()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition active:scale-95 shadow-lg shadow-blue-600/30 flex items-center gap-1.5 cursor-pointer border border-blue-400/20">
-          <svg id="playIcon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <button id="togglePlayBtn" onclick="toggleSimulation()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-black px-5 py-3 rounded-xl transition active:scale-95 shadow-sm flex items-center gap-2 cursor-pointer border-2 border-blue-700">
+          <svg id="playIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           <span id="playBtnText">Start</span>
         </button>
 
         <!-- Speed Buttons -->
-        <div class="flex items-center space-x-1 border-l border-slate-800 pl-1.5">
-          <button onclick="setSimSpeed(1)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-bold border border-slate-700/80 shadow-2xs hover:border-slate-500 transition cursor-pointer" title="Normal 1x Speed">1x</button>
-          <button onclick="setSimSpeed(12)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-bold border border-slate-700/80 shadow-2xs hover:border-slate-500 transition cursor-pointer" title="12x Fast Speed">12x</button>
+        <div class="flex items-center space-x-1.5 border-l-2 border-slate-300 dark:border-slate-700 pl-2.5">
+          <button id="speedBtn-1" onclick="setSimSpeed(1)" class="bg-blue-600 text-white text-sm px-3 py-2.5 rounded-xl font-black border-2 border-blue-700 transition cursor-pointer" title="Normal 1x Speed">1x</button>
+          <button id="speedBtn-12" onclick="setSimSpeed(12)" class="bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm px-3 py-2.5 rounded-xl font-black border-2 border-slate-300 dark:border-slate-600 transition cursor-pointer" title="12x Fast Speed">12x</button>
         </div>
 
         <!-- Jump Dropdown -->
         <div class="relative">
-          <button onclick="toggleJumpDropdown()" class="bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-lg font-bold border border-slate-700/80 shadow-2xs hover:border-slate-500 transition flex items-center gap-1 cursor-pointer">
+          <button onclick="toggleJumpDropdown()" class="bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm px-3.5 py-2.5 rounded-xl font-black border-2 border-slate-300 dark:border-slate-600 transition flex items-center gap-1.5 cursor-pointer">
             Jump &blacktriangledown;
           </button>
-          <div id="jumpMenu" class="hidden absolute right-0 mt-2 w-56 hud-panel border border-slate-700 rounded-xl shadow-2xl py-1.5 z-50 text-xs divide-y divide-slate-800">
-            <div class="py-1">
-              <button onclick="jumpToSimTime(9, 0)" class="w-full text-left px-3.5 py-2 hover:bg-cyan-500/10 hover:text-cyan-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:00 Start</span><span class="text-[10px] font-mono text-slate-500">INIT</span></button>
-              <button onclick="jumpToSimTime(9, 4, 55)" class="w-full text-left px-3.5 py-2 hover:bg-cyan-500/10 hover:text-cyan-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:05 Music Query</span><span class="text-[10px] font-mono text-slate-500">T-09:05</span></button>
-              <button onclick="jumpToSimTime(9, 9, 55)" class="w-full text-left px-3.5 py-2 hover:bg-cyan-500/10 hover:text-cyan-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:10 Coffee Query</span><span class="text-[10px] font-mono text-slate-500">T-09:10</span></button>
-              <button onclick="jumpToSimTime(9, 14, 55)" class="w-full text-left px-3.5 py-2 hover:bg-rose-500/10 hover:text-rose-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:15 Cedar Lock</span><span class="text-[10px] font-mono text-rose-400">CRITICAL</span></button>
-              <button onclick="jumpToSimTime(9, 21, 55)" class="w-full text-left px-3.5 py-2 hover:bg-cyan-500/10 hover:text-cyan-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:22 Badge Layout</span><span class="text-[10px] font-mono text-slate-500">T-09:22</span></button>
-              <button onclick="jumpToSimTime(9, 24, 55)" class="w-full text-left px-3.5 py-2 hover:bg-cyan-500/10 hover:text-cyan-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:25 Oak/Pine AV Notice</span><span class="text-[10px] font-mono text-slate-500">T-09:25</span></button>
-              <button onclick="jumpToSimTime(9, 29, 55)" class="w-full text-left px-3.5 py-2 hover:bg-amber-500/10 hover:text-amber-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:30 Early Guests</span><span class="text-[10px] font-mono text-amber-400">ALERT</span></button>
-              <button onclick="jumpToSimTime(9, 31, 55)" class="w-full text-left px-3.5 py-2 hover:bg-cyan-500/10 hover:text-cyan-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:32 Client Request</span><span class="text-[10px] font-mono text-cyan-400">INFO</span></button>
-              <button onclick="jumpToSimTime(9, 34, 55)" class="w-full text-left px-3.5 py-2 hover:bg-amber-500/10 hover:text-amber-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:35 Table Setup Dilemma</span><span class="text-[10px] font-mono text-amber-400">ALERT</span></button>
-              <button onclick="jumpToSimTime(9, 44, 55)" class="w-full text-left px-3.5 py-2 hover:bg-rose-500/10 hover:text-rose-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:45 Crowd Surge</span><span class="text-[10px] font-mono text-rose-400">URGENT</span></button>
-              <button onclick="jumpToSimTime(9, 46, 55)" class="w-full text-left px-3.5 py-2 hover:bg-amber-500/10 hover:text-amber-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:47 VIP Seating</span><span class="text-[10px] font-mono text-amber-400">ALERT</span></button>
-              <button onclick="jumpToSimTime(9, 49, 55)" class="w-full text-left px-3.5 py-2 hover:bg-emerald-500/10 hover:text-emerald-300 text-slate-300 transition flex items-center justify-between cursor-pointer"><span>09:50 Handover &amp; Debrief</span><span class="text-[10px] font-mono text-emerald-400">FINAL</span></button>
+          <div id="jumpMenu" class="hidden absolute right-0 mt-2 w-64 bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-2xl shadow-2xl py-2 z-50 text-sm">
+            <div class="py-1 divide-y divide-slate-100 dark:divide-slate-800">
+              <button onclick="jumpToSimTime(9, 0)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:00 Start</span><span class="text-xs font-mono-time text-slate-500">INIT</span></button>
+              <button onclick="jumpToSimTime(9, 4, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:05 Music Query</span><span class="text-xs font-mono-time text-slate-500">T-09:05</span></button>
+              <button onclick="jumpToSimTime(9, 9, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:10 Coffee Query</span><span class="text-xs font-mono-time text-slate-500">T-09:10</span></button>
+              <button onclick="jumpToSimTime(9, 14, 55)" class="w-full text-left px-4 py-2.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:15 Cedar Lock</span><span class="text-xs font-mono-time font-black text-rose-600 dark:text-rose-400">CRITICAL</span></button>
+              <button onclick="jumpToSimTime(9, 21, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:22 Badge Layout</span><span class="text-xs font-mono-time text-slate-500">T-09:22</span></button>
+              <button onclick="jumpToSimTime(9, 24, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:25 Oak/Pine AV Notice</span><span class="text-xs font-mono-time text-slate-500">T-09:25</span></button>
+              <button onclick="jumpToSimTime(9, 29, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:30 Early Guests</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">ALERT</span></button>
+              <button onclick="jumpToSimTime(9, 31, 55)" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:32 Client Request</span><span class="text-xs font-mono-time font-black text-blue-600 dark:text-cyan-400">INFO</span></button>
+              <button onclick="jumpToSimTime(9, 34, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:35 Table Setup Dilemma</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">ALERT</span></button>
+              <button onclick="jumpToSimTime(9, 44, 55)" class="w-full text-left px-4 py-2.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:45 Crowd Surge</span><span class="text-xs font-mono-time font-black text-rose-600 dark:text-rose-400">URGENT</span></button>
+              <button onclick="jumpToSimTime(9, 46, 55)" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:47 VIP Seating</span><span class="text-xs font-mono-time font-black text-amber-600 dark:text-amber-400">ALERT</span></button>
+              <button onclick="jumpToSimTime(9, 49, 55)" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-800 dark:text-slate-200 font-semibold transition flex items-center justify-between cursor-pointer"><span>09:50 Handover &amp; Debrief</span><span class="text-xs font-mono-time font-black text-emerald-600 dark:text-emerald-400">FINAL</span></button>
             </div>
           </div>
         </div>
@@ -228,64 +190,60 @@
     </div>
   </header>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 space-y-6">
+  <!-- MAIN WORKSPACE (Full 98vw Projector Width) -->
+  <main class="max-w-[98vw] mx-auto w-full px-3 sm:px-6 py-5 space-y-5">
 
     <!-- EVENT BASELINE SUMMARY -->
-    <section class="hud-panel rounded-2xl p-5 border border-slate-700/80 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative overflow-hidden group">
-      <div class="absolute -right-16 -top-16 w-48 h-48 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      
-      <div class="space-y-1.5 relative z-10">
+    <section class="bg-white dark:bg-[#0f172a] rounded-2xl p-5 sm:px-6 border-2 border-[#cbd5e1] dark:border-[#334155] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
         <div class="flex items-center space-x-2.5">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-600 dark:bg-emerald-400"></span>
           </span>
-          <span class="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400 font-mono-time">Event Constraints</span>
+          <span class="text-xs font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 font-mono-time">Event Constraints</span>
         </div>
-        <h2 class="text-base sm:text-xl font-black text-white tracking-tight">Inter-Office Business Strategy Workshop</h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-normal">
-          <strong>24 attendees</strong> (6 from each of 4 branch offices) &bull; Finish at <strong>12:00</strong>.
+        <h2 class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">Inter-Office Business Strategy Workshop</h2>
+        <p class="text-sm sm:text-base text-[#334155] dark:text-[#cbd5e1] font-medium leading-normal">
+          <strong class="text-slate-900 dark:text-white">24 attendees</strong> (6 from each of 4 branch offices) &bull; Finish at <strong class="text-slate-900 dark:text-white">12:00</strong>.
         </p>
       </div>
 
-      <div class="flex items-center gap-3 text-xs shrink-0 relative z-10">
-        <div class="bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-700/90 rounded-2xl px-5 py-3 text-center shadow-lg">
-          <span class="text-slate-400 block text-[10px] font-black uppercase tracking-wider">Team Spending Limit</span>
-          <span class="font-black text-cyan-300 text-base tracking-tight font-mono-time drop-shadow-[0_0_6px_rgba(6,182,212,0.4)]">&yen;20,000 Extra</span>
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="bg-blue-50 dark:bg-slate-950 border-2 border-blue-300 dark:border-cyan-600 rounded-2xl px-6 py-3 text-center">
+          <span class="text-slate-600 dark:text-slate-400 block text-xs font-black uppercase tracking-wider">Team Spending Limit</span>
+          <span class="font-black text-blue-800 dark:text-cyan-300 text-xl sm:text-2xl tracking-tight font-mono-time">&yen;20,000 Extra</span>
         </div>
       </div>
     </section>
 
     <!-- LIVE UPDATES FEED (HERO SECTION) -->
-    <section class="hud-panel rounded-3xl p-6 border-2 border-slate-700/80 shadow-2xl relative overflow-hidden">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4 flex-wrap gap-2">
-        <div>
-          <h2 class="text-xs sm:text-sm font-black text-white uppercase tracking-[0.2em] flex items-center gap-2.5">
-            <span class="relative flex h-3 w-3">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
-            </span>
-            Live Updates &amp; Incident Feed
-          </h2>
-        </div>
-        <span id="feedStatusPill" class="text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full bg-slate-800/80 text-cyan-300 border border-cyan-500/30 font-mono-time shadow-sm">
-          Listening...
-        </span>
+    <section class="bg-white dark:bg-[#0f172a] rounded-2xl p-5 sm:p-6 border-2 border-[#cbd5e1] dark:border-[#334155] shadow-sm">
+      <div class="flex items-center justify-between border-b-2 border-slate-200 dark:border-slate-700 pb-3.5 mb-4 flex-wrap gap-2">
+        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white uppercase tracking-[0.18em] flex items-center gap-2.5">
+          <span class="relative flex h-3.5 w-3.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 dark:bg-cyan-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-blue-600 dark:bg-cyan-400"></span>
+          </span>
+          Live Updates &amp; Incident Feed
+        </h2>
       </div>
 
-      <div id="incidentContainer" class="space-y-3.5 max-h-[290px] overflow-y-auto pr-2 custom-scroll">
-        <!-- Initial Message -->
-        <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-950/60 via-slate-900/80 to-slate-900/90 border-l-4 border-cyan-500 border border-slate-700/70 shadow-lg text-xs sm:text-sm transition-all">
-          <div class="flex items-center justify-between text-xs mb-2">
-            <span class="font-extrabold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
-              <span>⚡</span> 09:00 Briefing &bull; Morning Preparation Tasks
-            </span>
-            <span class="text-cyan-400 font-mono-time text-[10px] bg-slate-950 px-2 py-0.5 rounded border border-slate-800">09:00:00</span>
+      <div id="incidentContainer" class="space-y-3.5 max-h-[340px] overflow-y-auto pr-2">
+        <!-- Initial Message (Marked as Latest initially) -->
+        <div class="feed-item p-5 rounded-2xl bg-blue-50 dark:bg-slate-900 border-l-8 border-blue-600 dark:border-cyan-400 border-2 border-blue-200 dark:border-slate-700 shadow-md text-base sm:text-lg transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="latest-badge bg-blue-600 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider">LATEST UPDATE</span>
+              <span class="font-black text-blue-900 dark:text-cyan-300 uppercase tracking-wider text-sm sm:text-base flex items-center gap-1.5">
+                <span>⚡</span> 09:00 Briefing &bull; Morning Preparation Tasks
+              </span>
+            </div>
+            <span class="text-slate-700 dark:text-cyan-300 font-mono-time text-xs sm:text-sm font-bold bg-white dark:bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700">09:00:00</span>
           </div>
-          <p class="text-slate-300 leading-relaxed">
+          <p class="text-slate-900 dark:text-slate-100 leading-relaxed font-medium">
             Plan: 24 guests in <strong>Cedar Room</strong> from 10:00 to 12:00. Team spending limit: <strong>&yen;20,000 extra</strong>.<br>
-            <span class="text-cyan-200 font-bold block mt-2">Actions for 09:00&ndash;09:10:</span>
+            <span class="text-blue-900 dark:text-cyan-300 font-extrabold block mt-2">Actions for 09:00&ndash;09:10:</span>
             1. Select your <strong>Welcome Pack</strong> (Standard &yen;0 vs. VIP +&yen;9,000).<br>
             2. Choose your <strong>15-Minute Opening Format</strong> (Formal Welcome vs. Speed-Networking).
           </p>
@@ -294,25 +252,20 @@
     </section>
 
     <!-- SIDE-BY-SIDE ALL TEAMS DECISION GRID -->
-    <section class="hud-panel rounded-3xl p-6 border border-slate-700/80 shadow-2xl">
-      
+    <section class="bg-white dark:bg-[#0f172a] rounded-2xl p-5 sm:p-6 border-2 border-[#cbd5e1] dark:border-[#334155] shadow-sm">
+
       <!-- Section Header -->
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6 flex-wrap gap-3">
-        <div>
-          <h2 class="text-sm font-black text-white uppercase tracking-[0.18em] flex items-center gap-2.5">
-            <span class="text-base">📋</span>
-            Live Team Decisions Board
-          </h2>
-        </div>
+      <div class="flex items-center justify-between border-b-2 border-slate-200 dark:border-slate-700 pb-4 mb-5 flex-wrap gap-3">
+        <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white uppercase tracking-[0.18em] flex items-center gap-2.5">
+          <span class="text-lg">📋</span>
+          Live Team Decisions Board
+        </h2>
 
         <div class="flex items-center gap-3">
           <!-- COMPARE BUTTON (Hidden until 09:50) -->
-          <button id="compareBtn" onclick="openCompareModal()" class="hidden bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-xs font-black px-4 py-1.5 rounded-xl uppercase tracking-wide shadow-lg shadow-cyan-500/25 transition cursor-pointer active:scale-95">
+          <button id="compareBtn" onclick="openCompareModal()" class="hidden bg-blue-600 hover:bg-blue-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 text-sm font-black px-5 py-2 rounded-xl uppercase tracking-wide shadow-md transition cursor-pointer active:scale-95">
             Compare Decisions
           </button>
-          <div id="gridStatusBadge" class="text-xs font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-slate-950 text-cyan-300 border border-slate-700 font-mono-time shadow-inner">
-            Active Decision Phase
-          </div>
         </div>
       </div>
 
@@ -326,49 +279,49 @@
   </main>
 
   <!-- COMPARE OVERLAY MODAL -->
-  <div id="compareOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/90 backdrop-blur-xl transition-all duration-500 opacity-0 pointer-events-none scale-95">
-    <div class="relative w-full max-w-6xl max-h-[90vh] hud-panel rounded-3xl p-6 sm:p-8 border-2 border-cyan-500/30 shadow-2xl flex flex-col">
+  <div id="compareOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 transition-all duration-300 opacity-0 pointer-events-none scale-95">
+    <div class="relative w-full max-w-[95vw] max-h-[92vh] bg-white dark:bg-[#0f172a] rounded-3xl p-6 sm:p-8 border-4 border-blue-600 dark:border-cyan-500 shadow-2xl flex flex-col">
       <!-- Modal Header -->
-      <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-        <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-3">
+      <div class="flex flex-wrap justify-between items-center gap-4 mb-5 border-b-2 border-slate-200 dark:border-slate-700 pb-4">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
           <span>📊</span> Final Decisions Comparison
         </h2>
         <div class="flex items-center gap-4">
-          <span class="text-slate-500 text-xs font-bold uppercase tracking-wider hidden sm:inline-block">Click any row to view all answers</span>
-          <button onclick="closeCompareModal()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer">
+          <span class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-bold uppercase tracking-wider hidden sm:inline-block">Click any row to view all answers</span>
+          <button onclick="closeCompareModal()" class="text-slate-900 dark:text-white bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 px-5 py-2.5 rounded-xl text-sm sm:text-base font-black transition cursor-pointer border-2 border-slate-300 dark:border-slate-600">
             Close Matrix
           </button>
         </div>
       </div>
       <!-- Modal Body (Table) -->
-      <div class="overflow-auto flex-1 custom-scroll pr-2">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm table-fixed">
+      <div class="overflow-auto flex-1 pr-2">
+        <table class="w-full text-left border-collapse text-sm sm:text-base table-fixed">
           <thead id="compareTableHead"></thead>
-          <tbody id="compareTableBody" class="divide-y divide-slate-800/60"></tbody>
+          <tbody id="compareTableBody" class="divide-y-2 divide-slate-200 dark:divide-slate-800"></tbody>
         </table>
       </div>
     </div>
   </div>
 
   <!-- FOCUSED SPOTLIGHT MODAL -->
-  <div id="focusOverlay" class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-slate-950/95 backdrop-blur-2xl transition-all duration-300 opacity-0 pointer-events-none scale-95" onclick="closeFocusModal()">
-    <div class="relative w-full max-w-6xl hud-panel rounded-3xl p-8 sm:p-12 border-2 border-cyan-500/50 shadow-[0_0_100px_rgba(6,182,212,0.25)] text-center flex flex-col items-center justify-center cursor-default" onclick="event.stopPropagation()">
+  <div id="focusOverlay" class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-slate-950/90 transition-all duration-300 opacity-0 pointer-events-none scale-95" onclick="closeFocusModal()">
+    <div class="relative w-full max-w-[92vw] bg-white dark:bg-[#0f172a] rounded-3xl p-8 sm:p-12 border-4 border-blue-600 dark:border-cyan-500 shadow-2xl text-center flex flex-col items-center justify-center cursor-default" onclick="event.stopPropagation()">
       <!-- Close Button -->
-      <button onclick="closeFocusModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 p-3 rounded-xl transition cursor-pointer">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      <button onclick="closeFocusModal()" class="absolute top-6 right-6 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 p-3 rounded-xl transition cursor-pointer border-2 border-slate-300 dark:border-slate-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
-      
+
       <!-- Content Details -->
-      <h3 id="focusDecisionArea" class="text-cyan-400 text-lg sm:text-3xl font-black mb-8 uppercase tracking-widest font-mono-time drop-shadow-[0_0_10px_rgba(6,182,212,0.5)]">
+      <h3 id="focusDecisionArea" class="text-blue-700 dark:text-cyan-400 text-2xl sm:text-4xl font-black mb-8 uppercase tracking-widest font-mono-time">
         Decision Area
       </h3>
-      
+
       <!-- Side-by-Side Dynamic Grid -->
-      <div id="focusGrid" class="w-full grid gap-4 sm:gap-6 mt-2">
+      <div id="focusGrid" class="w-full grid gap-5 sm:gap-6 mt-2">
         <!-- Injected via JS -->
       </div>
-      
-      <div class="mt-12 text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-widest animate-pulse cursor-pointer" onclick="closeFocusModal()">
+
+      <div class="mt-10 text-slate-500 dark:text-slate-400 text-sm sm:text-base font-bold uppercase tracking-widest cursor-pointer" onclick="closeFocusModal()">
         Click anywhere to close
       </div>
     </div>
@@ -379,14 +332,68 @@
 
   <script>
     /* ==========================================================
-       SIMULATION STATE & DATA STORE
+       THEME CONTROLLER (Default: High-Contrast Light Mode)
+       ========================================================== */
+    let isDarkMode = false;
+
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('themeToggleIcon');
+      const textEl = document.getElementById('themeToggleText');
+
+      if (isDarkMode) {
+        htmlEl.classList.add('dark');
+        iconEl.textContent = '☀️';
+        textEl.textContent = 'Light Mode';
+      } else {
+        htmlEl.classList.remove('dark');
+        iconEl.textContent = '🌙';
+        textEl.textContent = 'Dark Mode';
+      }
+    }
+
+    /* ==========================================================
+       TEAM COLOR ACCENTS (Blue, Emerald, Amber, Purple)
+       ========================================================== */
+    const teamThemes = [
+      {
+        topBorder: 'border-t-blue-600 dark:border-t-blue-500',
+        pill: 'bg-blue-600 text-white',
+        selected: 'border-blue-600 dark:border-blue-400 bg-blue-50 dark:bg-blue-950/70 text-slate-950 dark:text-white font-bold shadow-xs ring-1 ring-blue-600/30 dark:ring-blue-400/40',
+        accentRadio: 'accent-blue-600 dark:accent-blue-400'
+      },
+      {
+        topBorder: 'border-t-emerald-600 dark:border-t-emerald-500',
+        pill: 'bg-emerald-600 text-white',
+        selected: 'border-emerald-600 dark:border-emerald-400 bg-emerald-50 dark:bg-emerald-950/70 text-slate-950 dark:text-white font-bold shadow-xs ring-1 ring-emerald-600/30 dark:ring-emerald-400/40',
+        accentRadio: 'accent-emerald-600 dark:accent-emerald-400'
+      },
+      {
+        topBorder: 'border-t-amber-600 dark:border-t-amber-500',
+        pill: 'bg-amber-600 text-white',
+        selected: 'border-amber-600 dark:border-amber-400 bg-amber-50 dark:bg-amber-950/70 text-slate-950 dark:text-white font-bold shadow-xs ring-1 ring-amber-600/30 dark:ring-amber-400/40',
+        accentRadio: 'accent-amber-600 dark:accent-amber-400'
+      },
+      {
+        topBorder: 'border-t-purple-600 dark:border-t-purple-500',
+        pill: 'bg-purple-600 text-white',
+        selected: 'border-purple-600 dark:border-purple-400 bg-purple-50 dark:bg-purple-950/70 text-slate-950 dark:text-white font-bold shadow-xs ring-1 ring-purple-600/30 dark:ring-purple-400/40',
+        accentRadio: 'accent-purple-600 dark:accent-purple-400'
+      }
+    ];
+
+    const unselectedOptionClass = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-900 dark:hover:text-slate-200';
+
+    /* ==========================================================
+       SIMULATION STATE & DATA STORE (100% Verbatim Logic)
        ========================================================== */
     let simSeconds = 9 * 3600; // 09:00:00
     let isRunning = false;
     let simInterval = null;
     let timeMultiplier = 1.0833;
     let totalGroups = 4;
-    let broadcastTimeout = null;
+    let latestTriggeredKey = null;
 
     // Team decision state store
     let groupData = [
@@ -411,7 +418,9 @@
       t0950: { triggered: false, time: 9 * 3600 + 50 * 60 }
     };
 
-    /* EYE-CATCHING DOMINATING BROADCAST OVERLAY */
+    /* ==========================================================
+       PROJECTOR-READY BROADCAST OVERLAY (Manual Dismiss Only)
+       ========================================================== */
     function triggerDominatingBroadcast(tag, message, kind = 'alert') {
       const overlay = document.getElementById('broadcastOverlay');
       const card = document.getElementById('broadcastCard');
@@ -419,9 +428,9 @@
       const headingEl = document.getElementById('broadcastHeading');
       const msgEl = document.getElementById('broadcastMessage');
       const timeEl = document.getElementById('broadcastTime');
-      const bar = document.getElementById('broadcastProgressBar');
       const ping = document.getElementById('broadcastPing');
       const dot = document.getElementById('broadcastDot');
+      const bannerLabel = document.getElementById('broadcastBannerLabel');
 
       if (!overlay || !card) return;
 
@@ -431,61 +440,62 @@
       timeEl.innerText = formatTime(simSeconds);
 
       // Stylize by severity kind
-      card.className = "relative w-full max-w-3xl hud-panel rounded-3xl p-6 sm:p-10 border-2 transition-all duration-500 shadow-[0_0_80px_rgba(0,0,0,0.95)] overflow-hidden scale-100";
+      card.className = "relative w-full max-w-4xl bg-white dark:bg-[#0f172a] rounded-3xl p-8 sm:p-12 border-4 transition-all duration-300 shadow-2xl overflow-hidden scale-100";
       if (kind === 'urgent') {
         headingEl.innerText = "Critical Workshop Event In Progress";
-        card.style.borderColor = "#f43f5e";
-        tagEl.className = "text-xs sm:text-sm font-black uppercase tracking-wider text-rose-400 bg-rose-500/10 inline-block px-3.5 py-1.5 rounded-lg border border-rose-500/30";
-        ping.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75";
-        dot.className = "relative inline-flex rounded-full h-3.5 w-3.5 bg-rose-500 shadow-md shadow-rose-500";
+        card.classList.add('border-rose-600', 'dark:border-rose-500');
+        tagEl.className = "text-sm sm:text-base font-black uppercase tracking-wider text-rose-800 dark:text-rose-200 bg-rose-100 dark:bg-rose-950 inline-block px-4 py-2 rounded-xl border-2 border-rose-400 dark:border-rose-500";
+        ping.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75";
+        dot.className = "relative inline-flex rounded-full h-4 w-4 bg-rose-600";
+        bannerLabel.className = "text-xs sm:text-base font-black uppercase tracking-[0.2em] text-rose-700 dark:text-rose-400 font-mono-time";
       } else if (kind === 'warning') {
         headingEl.innerText = "Action Required: Workshop Incident Notice";
-        card.style.borderColor = "#f59e0b";
-        tagEl.className = "text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 inline-block px-3.5 py-1.5 rounded-lg border border-amber-500/30";
-        ping.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
-        dot.className = "relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-500 shadow-md shadow-amber-500";
+        card.classList.add('border-amber-500', 'dark:border-amber-400');
+        tagEl.className = "text-sm sm:text-base font-black uppercase tracking-wider text-amber-900 dark:text-amber-200 bg-amber-100 dark:bg-amber-950 inline-block px-4 py-2 rounded-xl border-2 border-amber-400 dark:border-amber-500";
+        ping.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75";
+        dot.className = "relative inline-flex rounded-full h-4 w-4 bg-amber-600";
+        bannerLabel.className = "text-xs sm:text-base font-black uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400 font-mono-time";
       } else {
         headingEl.innerText = "Operational Update Broadcast";
-        card.style.borderColor = "#06b6d4";
-        tagEl.className = "text-xs sm:text-sm font-black uppercase tracking-wider text-cyan-400 bg-cyan-500/10 inline-block px-3.5 py-1.5 rounded-lg border border-cyan-500/30";
-        ping.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75";
-        dot.className = "relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-500 shadow-md shadow-cyan-500";
+        card.classList.add('border-blue-600', 'dark:border-cyan-400');
+        tagEl.className = "text-sm sm:text-base font-black uppercase tracking-wider text-blue-800 dark:text-cyan-200 bg-blue-100 dark:bg-cyan-950 inline-block px-4 py-2 rounded-xl border-2 border-blue-400 dark:border-cyan-500";
+        ping.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 dark:bg-cyan-400 opacity-75";
+        dot.className = "relative inline-flex rounded-full h-4 w-4 bg-blue-600 dark:bg-cyan-400";
+        bannerLabel.className = "text-xs sm:text-base font-black uppercase tracking-[0.2em] text-blue-700 dark:text-cyan-400 font-mono-time";
       }
 
-      // Show overlay
+      // Show overlay (stays open until manual dismiss)
       overlay.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
       overlay.classList.add('opacity-100', 'scale-100');
-
-      // Restart progress drain
-      bar.classList.remove('animate-progress-drain');
-      void bar.offsetWidth; // trigger reflow
-      bar.classList.add('animate-progress-drain');
-
-      clearTimeout(broadcastTimeout);
-      broadcastTimeout = setTimeout(() => {
-        dismissBroadcastNow();
-      }, 7000);
     }
 
     function dismissBroadcastNow() {
-      clearTimeout(broadcastTimeout);
       const overlay = document.getElementById('broadcastOverlay');
       if (!overlay) return;
       overlay.classList.remove('opacity-100', 'scale-100');
       overlay.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
     }
 
+    // Allow Escape key to dismiss overlays
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dismissBroadcastNow();
+        closeFocusModal();
+        closeCompareModal();
+      }
+    });
+
     /* TOAST NOTIFICATION */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      let borderCol = 'border-cyan-500';
+      let borderCol = 'border-blue-600 dark:border-cyan-400';
       let icon = 'ℹ️';
-      if (type === 'error') { borderCol = 'border-rose-500'; icon = '⚠️'; }
-      if (type === 'success') { borderCol = 'border-emerald-500'; icon = '✅'; }
+      if (type === 'error') { borderCol = 'border-rose-600 dark:border-rose-400'; icon = '⚠️'; }
+      if (type === 'success') { borderCol = 'border-emerald-600 dark:border-emerald-400'; icon = '✅'; }
 
-      toast.className = `pointer-events-auto flex items-center space-x-3 bg-slate-900/95 backdrop-blur-md text-slate-100 text-xs px-4 py-3 rounded-2xl border-l-4 ${borderCol} border border-slate-700 shadow-2xl transition-all duration-300 transform translate-y-6 opacity-0 font-medium`;
-      toast.innerHTML = `<span class="text-sm shrink-0">${icon}</span><span>${message}</span>`;
+      toast.className = `pointer-events-auto flex items-center space-x-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm px-5 py-3.5 rounded-2xl border-l-8 ${borderCol} border-2 border-slate-300 dark:border-slate-700 shadow-2xl transition-all duration-300 transform translate-y-6 opacity-0 font-bold`;
+      toast.innerHTML = `<span class="text-base shrink-0">${icon}</span><span>${message}</span>`;
       container.appendChild(toast);
 
       setTimeout(() => toast.classList.remove('translate-y-6', 'opacity-0'), 20);
@@ -504,9 +514,9 @@
       for (let i = 1; i <= 4; i++) {
         const btn = document.getElementById(`grpBtn-${i}`);
         if (i === count) {
-          btn.className = "px-3 py-1 rounded-lg font-bold transition bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md shadow-blue-600/30 border border-cyan-400/30 cursor-pointer";
+          btn.className = "px-3.5 py-1.5 rounded-lg font-black transition bg-blue-600 text-white shadow-sm border-2 border-blue-700 cursor-pointer";
         } else {
-          btn.className = "px-3 py-1 rounded-lg font-bold transition text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer";
+          btn.className = "px-3.5 py-1.5 rounded-lg font-black transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 border-2 border-transparent cursor-pointer";
         }
       }
 
@@ -527,7 +537,7 @@
       grid.innerHTML = '';
 
       if (totalGroups === 1) {
-        grid.className = "grid grid-cols-1 max-w-xl mx-auto gap-5";
+        grid.className = "grid grid-cols-1 max-w-2xl mx-auto gap-5";
       } else if (totalGroups === 2) {
         grid.className = "grid grid-cols-1 md:grid-cols-2 gap-5";
       } else if (totalGroups === 3) {
@@ -537,22 +547,38 @@
       }
 
       for (let i = 0; i < totalGroups; i++) {
+        const theme = teamThemes[i];
         const card = document.createElement('div');
         card.id = `teamCard-${i}`;
-        card.className = "hud-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 border border-slate-700/80 hover:border-cyan-500/50 transition-all duration-200 shadow-xl";
+        card.className = `bg-white dark:bg-[#0f172a] rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 border-2 border-[#cbd5e1] dark:border-[#334155] border-t-4 ${theme.topBorder} shadow-sm transition-colors duration-200`;
         card.innerHTML = buildTeamCardHTML(i);
         grid.appendChild(card);
       }
     }
 
+    // Helper for highlighting newly unlocked blocks
+    function newBlockClasses(key) {
+      if (latestTriggeredKey === key) {
+        return 'ring-2 ring-amber-500 dark:ring-amber-400 bg-amber-50/70 dark:bg-amber-950/30 p-3 rounded-xl -mx-1';
+      }
+      return '';
+    }
+    function newBadgeHTML(key) {
+      if (latestTriggeredKey === key) {
+        return `<span class="ml-2 inline-block bg-amber-500 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">NEW</span>`;
+      }
+      return '';
+    }
+
     function buildTeamCardHTML(index) {
       const g = groupData[index];
-      
-      // Calculate dynamic costs
+      const theme = teamThemes[index];
+
+      // Calculate dynamic costs (verbatim)
       let roomCost = 0;
       if (g.room === 'maple') roomCost = 40000;
       else if (g.room === 'oakpine') roomCost = 12000;
-      
+
       let packCost = (g.pack === 'vip') ? 9000 : 0;
       let rushFee = (g.mapleSolution === 'rush') ? 8000 : 0;
 
@@ -563,16 +589,16 @@
 
       g.cost = roomCost + packCost + rushFee + earlyOpenFee;
 
-      // Status Badge
+      // Status Badge (High contrast)
       let badgeHTML = "";
       if (g.cost > 20000) {
         if (g.approved) {
-          badgeHTML = `<span class="text-[10px] font-mono-time font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shadow-xs">APPROVED (&yen;${g.cost.toLocaleString()})</span>`;
+          badgeHTML = `<span class="text-xs font-mono-time font-black px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-2 border-emerald-500">APPROVED (&yen;${g.cost.toLocaleString()})</span>`;
         } else {
-          badgeHTML = `<span class="text-[10px] font-mono-time font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/50 shadow-xs animate-pulse">NEEDS MGR (&yen;${g.cost.toLocaleString()})</span>`;
+          badgeHTML = `<span class="text-xs font-mono-time font-black px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border-2 border-rose-500 animate-pulse">NEEDS MGR (&yen;${g.cost.toLocaleString()})</span>`;
         }
       } else {
-        badgeHTML = `<span class="text-[10px] font-mono-time font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shadow-xs">OK (+&yen;${g.cost.toLocaleString()})</span>`;
+        badgeHTML = `<span class="text-xs font-mono-time font-black px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-cyan-300 border-2 border-slate-300 dark:border-slate-600">OK (+&yen;${g.cost.toLocaleString()})</span>`;
       }
 
       // Check progressive reveal states
@@ -583,7 +609,7 @@
       const showBadgeLayout = incidents.t0922.triggered;
       const oakNoticeText = incidents.t0925.triggered ? "Fixed wall &bull; Brief 2nd facilitator" : "Ready: 09:40 / 09:50";
       const showEarlyPacks = incidents.t0930.triggered;
-      
+
       // 09:35 Setup Dilemma State (Applies to both Maple Hall and Oak & Pine)
       const showSetupDilemma = (incidents.t0935.triggered && (g.room === 'maple' || g.room === 'oakpine'));
       const showOpenRoom = incidents.t0945.triggered;
@@ -591,112 +617,113 @@
       const showClientInformed = incidents.t0932.triggered;
       const showMgrBox = (g.cost > 20000);
 
+      const optClass = (isSelected) => isSelected ? theme.selected : unselectedOptionClass;
+
       return `
         <!-- Card Header -->
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-200 dark:border-slate-700 pb-3">
           <div class="flex items-center space-x-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
-            <h3 class="font-black text-sm text-white tracking-tight">${g.name}</h3>
+            <span class="px-3.5 py-1 rounded-xl font-black text-lg tracking-tight ${theme.pill}">${g.name}</span>
           </div>
           <div id="badge-team-${index}">${badgeHTML}</div>
         </div>
 
-        <div class="space-y-4 text-xs flex-1">
-          
+        <div class="space-y-4 text-sm flex-1">
+
           <!-- 09:00 Decision 1: Welcome Materials Pack -->
           <div>
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">
+            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
               📦 Welcome Pack (09:00):
             </label>
-            <div class="space-y-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="pack_team_${index}" value="standard" onchange="onTeamPackSelect(${index}, 'standard')" ${g.pack === 'standard' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.pack === 'standard')}">
+                <input type="radio" name="pack_team_${index}" value="standard" onchange="onTeamPackSelect(${index}, 'standard')" ${g.pack === 'standard' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Standard Pack (&yen;0) &bull; Plain paper &amp; sticky badges</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="pack_team_${index}" value="vip" onchange="onTeamPackSelect(${index}, 'vip')" ${g.pack === 'vip' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.pack === 'vip')}">
+                <input type="radio" name="pack_team_${index}" value="vip" onchange="onTeamPackSelect(${index}, 'vip')" ${g.pack === 'vip' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>VIP Pack (+&yen;9,000) &bull; Color workbooks &amp; lanyards</span>
               </label>
             </div>
           </div>
 
           <!-- 09:00 Decision 2: 15-Minute Opening Format -->
-          <div class="pt-3 border-t border-slate-800">
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">
+          <div class="pt-3 border-t-2 border-slate-200 dark:border-slate-800">
+            <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
               ⏱️ Opening Format (10:00&ndash;10:15):
             </label>
-            <div class="space-y-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="opening_team_${index}" value="formal" onchange="onTeamOpeningSelect(${index}, 'formal')" ${g.opening === 'formal' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.opening === 'formal')}">
+                <input type="radio" name="opening_team_${index}" value="formal" onchange="onTeamOpeningSelect(${index}, 'formal')" ${g.opening === 'formal' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Formal (5-min speech + 10-min table intros)</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="opening_team_${index}" value="interactive" onchange="onTeamOpeningSelect(${index}, 'interactive')" ${g.opening === 'interactive' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.opening === 'interactive')}">
+                <input type="radio" name="opening_team_${index}" value="interactive" onchange="onTeamOpeningSelect(${index}, 'interactive')" ${g.opening === 'interactive' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Speed-Networking (3-min speech + 12-min paired activity)</span>
               </label>
             </div>
           </div>
 
           <!-- 09:05 Decision: Ambient Lobby Music -->
-          <div class="${showMusic ? 'block' : 'hidden'} pt-3 border-t border-slate-800">
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">
-              🎵 Ambient Lobby Music (09:05):
+          <div class="${showMusic ? 'block' : 'hidden'} pt-3 border-t-2 border-slate-200 dark:border-slate-800 ${newBlockClasses('t0905')}">
+            <label class="flex items-center text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
+              <span>🎵 Ambient Lobby Music (09:05):</span>${newBadgeHTML('t0905')}
             </label>
-            <div class="space-y-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="music_team_${index}" value="lofi" onchange="onTeamMusicSelect(${index}, 'lofi')" ${g.music === 'lofi' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.music === 'lofi')}">
+                <input type="radio" name="music_team_${index}" value="lofi" onchange="onTeamMusicSelect(${index}, 'lofi')" ${g.music === 'lofi' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Upbeat Modern Lo-Fi / Lounge</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="music_team_${index}" value="classical" onchange="onTeamMusicSelect(${index}, 'classical')" ${g.music === 'classical' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.music === 'classical')}">
+                <input type="radio" name="music_team_${index}" value="classical" onchange="onTeamMusicSelect(${index}, 'classical')" ${g.music === 'classical' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Classical Piano (Formal Tone)</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="music_team_${index}" value="silence" onchange="onTeamMusicSelect(${index}, 'silence')" ${g.music === 'silence' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.music === 'silence')}">
+                <input type="radio" name="music_team_${index}" value="silence" onchange="onTeamMusicSelect(${index}, 'silence')" ${g.music === 'silence' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Ambient</span>
               </label>
             </div>
           </div>
 
           <!-- Room Choice -->
-          <div class="pt-3 border-t border-slate-800">
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">Confirmed Room:</label>
+          <div class="pt-3 border-t-2 border-slate-200 dark:border-slate-800 ${newBlockClasses('t0915')}">
+            <label class="flex items-center text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
+              <span>Confirmed Room:</span>${newBadgeHTML('t0915')}
+            </label>
             <div class="space-y-2">
-              
+
               <!-- Cedar Room -->
-              <label class="flex items-start p-3 border rounded-xl cursor-pointer transition ${
-                g.room === 'cedar' ? 'border-cyan-500 bg-cyan-950/30 shadow-[0_0_15px_rgba(6,182,212,0.15)] ring-1 ring-cyan-500/40' : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
-              } ${cedarLocked ? 'opacity-50 bg-slate-950 cursor-not-allowed border-rose-900/40' : ''}">
-                <input type="radio" name="room_team_${index}" value="cedar" onchange="onTeamRoomSelect(${index}, 'cedar')" ${g.room === 'cedar' ? 'checked' : ''} class="mt-0.5 accent-cyan-400">
-                <div class="ml-2.5">
-                  <div class="font-black text-white text-[11px]">Cedar Room</div>
-                  <div class="text-[10px] text-slate-400">&yen;0 Extra &bull; 4 tables of 6</div>
-                  ${cedarLocked ? '<span class="text-[9px] font-mono-time font-black text-rose-400 uppercase block mt-1 tracking-wider">Locked at 09:15</span>' : ''}
+              <label class="flex items-start p-3 border-2 rounded-xl cursor-pointer transition ${
+                cedarLocked
+                  ? 'opacity-60 bg-slate-100 dark:bg-slate-950 cursor-not-allowed border-rose-400 dark:border-rose-700 text-slate-500 dark:text-slate-400'
+                  : optClass(g.room === 'cedar')
+              }">
+                <input type="radio" name="room_team_${index}" value="cedar" onchange="onTeamRoomSelect(${index}, 'cedar')" ${g.room === 'cedar' ? 'checked' : ''} class="mt-1 w-4 h-4 shrink-0 ${theme.accentRadio}">
+                <div class="ml-3">
+                  <div class="font-black text-slate-900 dark:text-white text-sm">Cedar Room</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-400 font-medium">&yen;0 Extra &bull; 4 tables of 6</div>
+                  ${cedarLocked ? '<span class="text-xs font-mono-time font-black text-rose-700 dark:text-rose-400 uppercase block mt-1 tracking-wider">Locked at 09:15</span>' : ''}
                 </div>
               </label>
 
               <!-- Maple Hall (09:15) -->
-              <label class="${showNewRooms ? 'flex' : 'hidden'} items-start p-3 border rounded-xl cursor-pointer transition ${
-                g.room === 'maple' ? 'border-cyan-500 bg-cyan-950/30 shadow-[0_0_15px_rgba(6,182,212,0.15)] ring-1 ring-cyan-500/40' : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
-              }">
-                <input type="radio" name="room_team_${index}" value="maple" onchange="onTeamRoomSelect(${index}, 'maple')" ${g.room === 'maple' ? 'checked' : ''} class="mt-0.5 accent-cyan-400">
-                <div class="ml-2.5">
-                  <div class="font-black text-white text-[11px]">Maple Hall</div>
-                  <div class="text-[10px] text-slate-400">+&yen;40,000 &bull; Fits all 24 delegates</div>
-                  ${incidents.t0935.triggered ? '<div class="text-[10px] text-amber-400 font-bold mt-1 font-mono-time">09:35 Tables delayed to 10:05</div>' : '<div class="text-[10px] text-slate-400 mt-1 font-mono-time">Ready: 09:50</div>'}
+              <label class="${showNewRooms ? 'flex' : 'hidden'} items-start p-3 border-2 rounded-xl cursor-pointer transition ${optClass(g.room === 'maple')}">
+                <input type="radio" name="room_team_${index}" value="maple" onchange="onTeamRoomSelect(${index}, 'maple')" ${g.room === 'maple' ? 'checked' : ''} class="mt-1 w-4 h-4 shrink-0 ${theme.accentRadio}">
+                <div class="ml-3">
+                  <div class="font-black text-slate-900 dark:text-white text-sm">Maple Hall</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-400 font-medium">+&yen;40,000 &bull; Fits all 24 delegates</div>
+                  ${incidents.t0935.triggered ? '<div class="text-xs text-amber-700 dark:text-amber-400 font-black mt-1 font-mono-time">09:35 Tables delayed to 10:05</div>' : '<div class="text-xs text-slate-600 dark:text-slate-400 mt-1 font-mono-time">Ready: 09:50</div>'}
                 </div>
               </label>
 
               <!-- Oak & Pine (09:15) -->
-              <label class="${showNewRooms ? 'flex' : 'hidden'} items-start p-3 border rounded-xl cursor-pointer transition ${
-                g.room === 'oakpine' ? 'border-cyan-500 bg-cyan-950/30 shadow-[0_0_15px_rgba(6,182,212,0.15)] ring-1 ring-cyan-500/40' : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
-              }">
-                <input type="radio" name="room_team_${index}" value="oakpine" onchange="onTeamRoomSelect(${index}, 'oakpine')" ${g.room === 'oakpine' ? 'checked' : ''} class="mt-0.5 accent-cyan-400">
-                <div class="ml-2.5">
-                  <div class="font-black text-white text-[11px]">Oak &amp; Pine</div>
-                  <div class="text-[10px] text-slate-400">+&yen;12,000 &bull; Split 12+12</div>
-                  <div class="text-[10px] text-cyan-300 mt-1 font-medium">${oakNoticeText}</div>
-                  ${incidents.t0935.triggered ? '<div class="text-[10px] text-amber-400 font-bold mt-1 font-mono-time">09:35 Tables delayed to 10:05</div>' : ''}
+              <label class="${showNewRooms ? 'flex' : 'hidden'} items-start p-3 border-2 rounded-xl cursor-pointer transition ${optClass(g.room === 'oakpine')}">
+                <input type="radio" name="room_team_${index}" value="oakpine" onchange="onTeamRoomSelect(${index}, 'oakpine')" ${g.room === 'oakpine' ? 'checked' : ''} class="mt-1 w-4 h-4 shrink-0 ${theme.accentRadio}">
+                <div class="ml-3">
+                  <div class="font-black text-slate-900 dark:text-white text-sm">Oak &amp; Pine</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-400 font-medium">+&yen;12,000 &bull; Split 12+12</div>
+                  <div class="text-xs text-blue-700 dark:text-cyan-300 mt-1 font-bold">${oakNoticeText}</div>
+                  ${incidents.t0935.triggered ? '<div class="text-xs text-amber-700 dark:text-amber-400 font-black mt-1 font-mono-time">09:35 Tables delayed to 10:05</div>' : ''}
                 </div>
               </label>
 
@@ -704,83 +731,85 @@
           </div>
 
           <!-- Coffee Choice (09:10) -->
-          <div class="${showCoffee ? 'block' : 'hidden'} pt-3 border-t border-slate-800">
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">
-              ☕ Coffee Service (09:10):
+          <div class="${showCoffee ? 'block' : 'hidden'} pt-3 border-t-2 border-slate-200 dark:border-slate-800 ${newBlockClasses('t0910')}">
+            <label class="flex items-center text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
+              <span>☕ Coffee Service (09:10):</span>${newBadgeHTML('t0910')}
             </label>
-            <div class="space-y-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="coffee_team_${index}" value="lounge" onchange="onTeamCoffeeSelect(${index}, 'lounge')" ${g.coffee === 'lounge' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.coffee === 'lounge')}">
+                <input type="radio" name="coffee_team_${index}" value="lounge" onchange="onTeamCoffeeSelect(${index}, 'lounge')" ${g.coffee === 'lounge' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Lounge from 09:30</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="coffee_team_${index}" value="room" onchange="onTeamCoffeeSelect(${index}, 'room')" ${g.coffee === 'room' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.coffee === 'room')}">
+                <input type="radio" name="coffee_team_${index}" value="room" onchange="onTeamCoffeeSelect(${index}, 'room')" ${g.coffee === 'room' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>In-Room at 10:00</span>
               </label>
             </div>
           </div>
 
           <!-- 09:22 Badge Table Setup Strategy -->
-          <div class="${showBadgeLayout ? 'block' : 'hidden'} pt-3 border-t border-slate-800">
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">
-              🪪 Badge Pickup Table Layout (09:22):
+          <div class="${showBadgeLayout ? 'block' : 'hidden'} pt-3 border-t-2 border-slate-200 dark:border-slate-800 ${newBlockClasses('t0922')}">
+            <label class="flex items-center text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
+              <span>🪪 Badge Pickup Table Layout (09:22):</span>${newBadgeHTML('t0922')}
             </label>
-            <div class="space-y-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="badge_team_${index}" value="alpha" onchange="onTeamBadgeSelect(${index}, 'alpha')" ${g.badgeLayout === 'alpha' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.badgeLayout === 'alpha')}">
+                <input type="radio" name="badge_team_${index}" value="alpha" onchange="onTeamBadgeSelect(${index}, 'alpha')" ${g.badgeLayout === 'alpha' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Alphabetical by Surname (Fastest check-in)</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="badge_team_${index}" value="branch" onchange="onTeamBadgeSelect(${index}, 'branch')" ${g.badgeLayout === 'branch' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.badgeLayout === 'branch')}">
+                <input type="radio" name="badge_team_${index}" value="branch" onchange="onTeamBadgeSelect(${index}, 'branch')" ${g.badgeLayout === 'branch' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Clustered by Branch Office</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="badge_team_${index}" value="mixed" onchange="onTeamBadgeSelect(${index}, 'mixed')" ${g.badgeLayout === 'mixed' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.badgeLayout === 'mixed')}">
+                <input type="radio" name="badge_team_${index}" value="mixed" onchange="onTeamBadgeSelect(${index}, 'mixed')" ${g.badgeLayout === 'mixed' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Pre-assigned Mixed Bundles</span>
               </label>
             </div>
           </div>
 
           <!-- 09:30 Early Guests Welcome Pack Choice -->
-          <div class="${showEarlyPacks ? 'block' : 'hidden'} pt-3 border-t border-slate-800">
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">
-              Hand Welcome Packs to early guests? (09:30):
+          <div class="${showEarlyPacks ? 'block' : 'hidden'} pt-3 border-t-2 border-slate-200 dark:border-slate-800 ${newBlockClasses('t0930')}">
+            <label class="flex items-center text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
+              <span>Hand Welcome Packs to early guests? (09:30):</span>${newBadgeHTML('t0930')}
             </label>
-            <div class="grid grid-cols-2 gap-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="early_pack_team_${index}" value="yes" onchange="onTeamEarlyPackSelect(${index}, 'yes')" ${g.earlyPacks === 'yes' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+            <div class="grid grid-cols-2 gap-2.5 text-sm">
+              <label class="flex items-center space-x-2.5 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.earlyPacks === 'yes')}">
+                <input type="radio" name="early_pack_team_${index}" value="yes" onchange="onTeamEarlyPackSelect(${index}, 'yes')" ${g.earlyPacks === 'yes' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Yes</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="early_pack_team_${index}" value="no" onchange="onTeamEarlyPackSelect(${index}, 'no')" ${g.earlyPacks === 'no' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-2.5 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.earlyPacks === 'no')}">
+                <input type="radio" name="early_pack_team_${index}" value="no" onchange="onTeamEarlyPackSelect(${index}, 'no')" ${g.earlyPacks === 'no' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>No</span>
               </label>
             </div>
           </div>
 
           <!-- 09:35 Table Setup Dilemma (Both Maple & Oak/Pine) -->
-          <div class="${showSetupDilemma ? 'block' : 'hidden'} p-3.5 bg-amber-950/25 border border-amber-500/50 rounded-2xl shadow-lg">
-            <span class="font-black text-amber-400 block text-[10px] uppercase tracking-wider mb-2 font-mono-time">09:35 Table Setup Dilemma:</span>
-            <div class="space-y-2 text-[11px]">
-              
-              <label class="flex items-start space-x-2.5 cursor-pointer text-slate-200">
-                <input type="radio" name="maple_sol_${index}" value="rush" onchange="onTeamMapleSolutionSelect(${index}, 'rush')" ${g.mapleSolution === 'rush' ? 'checked' : ''} class="mt-0.5 accent-amber-400">
+          <div class="${showSetupDilemma ? 'block' : 'hidden'} p-3.5 bg-amber-50 dark:bg-amber-950/35 border-2 border-amber-500 rounded-2xl ${latestTriggeredKey === 't0935' ? 'ring-2 ring-amber-500' : ''}">
+            <span class="font-black text-amber-800 dark:text-amber-300 flex items-center text-xs uppercase tracking-wider mb-2.5 font-mono-time">
+              <span>09:35 Table Setup Dilemma:</span>${newBadgeHTML('t0935')}
+            </span>
+            <div class="space-y-2 text-sm">
+
+              <label class="flex items-start space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.mapleSolution === 'rush')}">
+                <input type="radio" name="maple_sol_${index}" value="rush" onchange="onTeamMapleSolutionSelect(${index}, 'rush')" ${g.mapleSolution === 'rush' ? 'checked' : ''} class="mt-0.5 w-4 h-4 shrink-0 accent-amber-600">
                 <div>
-                  <span class="font-bold text-amber-200">Rush Fee (+&yen;8,000):</span> Porters finish tables by 10:00 AM sharp
+                  <span class="font-black text-amber-900 dark:text-amber-200">Rush Fee (+&yen;8,000):</span> Porters finish tables by 10:00 AM sharp
                 </div>
               </label>
 
-              <label class="flex items-start space-x-2.5 cursor-pointer text-slate-200">
-                <input type="radio" name="maple_sol_${index}" value="chairs" onchange="onTeamMapleSolutionSelect(${index}, 'chairs')" ${g.mapleSolution === 'chairs' ? 'checked' : ''} class="mt-0.5 accent-amber-400">
+              <label class="flex items-start space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.mapleSolution === 'chairs')}">
+                <input type="radio" name="maple_sol_${index}" value="chairs" onchange="onTeamMapleSolutionSelect(${index}, 'chairs')" ${g.mapleSolution === 'chairs' ? 'checked' : ''} class="mt-0.5 w-4 h-4 shrink-0 accent-amber-600">
                 <div>
-                  <span class="font-bold text-amber-200">Chairs Only (&yen;0):</span> Start at 10:00 AM on time without tables
+                  <span class="font-black text-amber-900 dark:text-amber-200">Chairs Only (&yen;0):</span> Start at 10:00 AM on time without tables
                 </div>
               </label>
 
-              <label class="flex items-start space-x-2.5 cursor-pointer text-slate-200">
-                <input type="radio" name="maple_sol_${index}" value="delay" onchange="onTeamMapleSolutionSelect(${index}, 'delay')" ${g.mapleSolution === 'delay' ? 'checked' : ''} class="mt-0.5 accent-amber-400">
+              <label class="flex items-start space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.mapleSolution === 'delay')}">
+                <input type="radio" name="maple_sol_${index}" value="delay" onchange="onTeamMapleSolutionSelect(${index}, 'delay')" ${g.mapleSolution === 'delay' ? 'checked' : ''} class="mt-0.5 w-4 h-4 shrink-0 accent-amber-600">
                 <div>
-                  <span class="font-bold text-amber-200">Delay to 10:05 AM (&yen;0):</span> Wait for tables &bull; Cut 5 mins from Welcome
+                  <span class="font-black text-amber-900 dark:text-amber-200">Delay to 10:05 AM (&yen;0):</span> Wait for tables &bull; Cut 5 mins from Welcome
                 </div>
               </label>
 
@@ -788,23 +817,23 @@
 
             <!-- Sub-selector if Delay to 10:05 chosen -->
             ${g.mapleSolution === 'delay' ? `
-              <div class="mt-3 pt-2.5 border-t border-amber-500/30">
-                <span class="text-[10px] font-black text-amber-300 block mb-2 font-mono-time">What gets cut from Opening?</span>
+              <div class="mt-3 pt-3 border-t-2 border-amber-300 dark:border-amber-700">
+                <span class="text-xs font-black text-amber-900 dark:text-amber-300 block mb-2 font-mono-time">What gets cut from Opening?</span>
                 ${g.opening === 'formal' ? `
-                  <div class="space-y-2 text-[10px]">
-                    <label class="flex items-center space-x-2 text-slate-300 cursor-pointer">
-                      <input type="radio" name="cut_${index}" value="speech" onchange="onTeamOpeningCutSelect(${index}, 'speech')" ${g.openingCut === 'speech' ? 'checked' : ''} class="accent-amber-400">
+                  <div class="space-y-2 text-sm">
+                    <label class="flex items-center space-x-2.5 p-2 rounded-xl border-2 cursor-pointer transition ${optClass(g.openingCut === 'speech')}">
+                      <input type="radio" name="cut_${index}" value="speech" onchange="onTeamOpeningCutSelect(${index}, 'speech')" ${g.openingCut === 'speech' ? 'checked' : ''} class="w-4 h-4 shrink-0 accent-amber-600">
                       <span>Cut 5-min CEO Welcome Speech</span>
                     </label>
-                    <label class="flex items-center space-x-2 text-slate-300 cursor-pointer">
-                      <input type="radio" name="cut_${index}" value="intros" onchange="onTeamOpeningCutSelect(${index}, 'intros')" ${g.openingCut === 'intros' ? 'checked' : ''} class="accent-amber-400">
+                    <label class="flex items-center space-x-2.5 p-2 rounded-xl border-2 cursor-pointer transition ${optClass(g.openingCut === 'intros')}">
+                      <input type="radio" name="cut_${index}" value="intros" onchange="onTeamOpeningCutSelect(${index}, 'intros')" ${g.openingCut === 'intros' ? 'checked' : ''} class="w-4 h-4 shrink-0 accent-amber-600">
                       <span>Cut table intros down to 5 mins</span>
                     </label>
                   </div>
                 ` : `
-                  <div class="text-[10px] text-slate-300">
-                    <label class="flex items-center space-x-2 cursor-pointer">
-                      <input type="radio" name="cut_${index}" value="networking" onchange="onTeamOpeningCutSelect(${index}, 'networking')" checked class="accent-amber-400">
+                  <div class="text-sm">
+                    <label class="flex items-center space-x-2.5 p-2 rounded-xl border-2 cursor-pointer ${theme.selected}">
+                      <input type="radio" name="cut_${index}" value="networking" onchange="onTeamOpeningCutSelect(${index}, 'networking')" checked class="w-4 h-4 shrink-0 accent-amber-600">
                       <span>Cut 5 mins from Speed-Networking paired activity (shortened to 7 mins)</span>
                     </label>
                   </div>
@@ -814,70 +843,74 @@
           </div>
 
           <!-- 09:45 Open Room Early Decision -->
-          <div class="${showOpenRoom ? 'block' : 'hidden'} p-3.5 bg-rose-950/25 border border-rose-500/40 rounded-2xl shadow-lg">
-            <span class="font-black text-rose-400 block text-[10px] uppercase tracking-wider mb-2 font-mono-time">09:45 Open Room:</span>
-            <div class="space-y-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-200 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="open_room_${index}" value="no" onchange="onTeamOpenRoomSelect(${index}, 'no')" ${g.openRoom === 'no' ? 'checked' : ''} class="w-4 h-4 accent-rose-400">
+          <div class="${showOpenRoom ? 'block' : 'hidden'} p-3.5 bg-rose-50 dark:bg-rose-950/35 border-2 border-rose-500 rounded-2xl ${latestTriggeredKey === 't0945' ? 'ring-2 ring-rose-500' : ''}">
+            <span class="font-black text-rose-800 dark:text-rose-300 flex items-center text-xs uppercase tracking-wider mb-2.5 font-mono-time">
+              <span>09:45 Open Room:</span>${newBadgeHTML('t0945')}
+            </span>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.openRoom === 'no')}">
+                <input type="radio" name="open_room_${index}" value="no" onchange="onTeamOpenRoomSelect(${index}, 'no')" ${g.openRoom === 'no' ? 'checked' : ''} class="w-4 h-4 shrink-0 accent-rose-600">
                 <span>No (&yen;0) &bull; Keep doors closed</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-200 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="open_room_${index}" value="yes" onchange="onTeamOpenRoomSelect(${index}, 'yes')" ${g.openRoom === 'yes' ? 'checked' : ''} class="w-4 h-4 accent-rose-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.openRoom === 'yes')}">
+                <input type="radio" name="open_room_${index}" value="yes" onchange="onTeamOpenRoomSelect(${index}, 'yes')" ${g.openRoom === 'yes' ? 'checked' : ''} class="w-4 h-4 shrink-0 accent-rose-600">
                 <span>Yes (+&yen;${g.room === 'oakpine' ? '8,000' : '4,000'}) &bull; Open doors now (${g.room === 'oakpine' ? '2 rooms @ &yen;4,000' : '1 room @ &yen;4,000'})</span>
               </label>
             </div>
           </div>
 
           <!-- 09:47 VIP Seating Protocol -->
-          <div class="${showVipSeating ? 'block' : 'hidden'} p-3.5 bg-amber-950/25 border border-amber-500/50 rounded-2xl shadow-lg">
-            <span class="font-black text-amber-400 block text-[10px] uppercase tracking-wider mb-2 font-mono-time">09:47 VIP Seating Protocol:</span>
-            <div class="space-y-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-200 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="vip_seat_team_${index}" value="head" onchange="onTeamVipSeatingSelect(${index}, 'head')" ${g.vipSeating === 'head' ? 'checked' : ''} class="w-4 h-4 accent-amber-400">
+          <div class="${showVipSeating ? 'block' : 'hidden'} p-3.5 bg-amber-50 dark:bg-amber-950/35 border-2 border-amber-500 rounded-2xl ${latestTriggeredKey === 't0947' ? 'ring-2 ring-amber-500' : ''}">
+            <span class="font-black text-amber-800 dark:text-amber-300 flex items-center text-xs uppercase tracking-wider mb-2.5 font-mono-time">
+              <span>09:47 VIP Seating Protocol:</span>${newBadgeHTML('t0947')}
+            </span>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.vipSeating === 'head')}">
+                <input type="radio" name="vip_seat_team_${index}" value="head" onchange="onTeamVipSeatingSelect(${index}, 'head')" ${g.vipSeating === 'head' ? 'checked' : ''} class="w-4 h-4 shrink-0 accent-amber-600">
                 <span>VIP Head Table (4 Directors seated together)</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-200 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="vip_seat_team_${index}" value="dispersed" onchange="onTeamVipSeatingSelect(${index}, 'dispersed')" ${g.vipSeating === 'dispersed' ? 'checked' : ''} class="w-4 h-4 accent-amber-400">
+              <label class="flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.vipSeating === 'dispersed')}">
+                <input type="radio" name="vip_seat_team_${index}" value="dispersed" onchange="onTeamVipSeatingSelect(${index}, 'dispersed')" ${g.vipSeating === 'dispersed' ? 'checked' : ''} class="w-4 h-4 shrink-0 accent-amber-600">
                 <span>Dispersed Seating (1 Director per table with mixed staff)</span>
               </label>
             </div>
           </div>
 
           <!-- 09:32 Client Informed -->
-          <div class="${showClientInformed ? 'block' : 'hidden'} pt-3 border-t border-slate-800">
-            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 font-mono-time">
-              Client informed of all changes before 09:50?
+          <div class="${showClientInformed ? 'block' : 'hidden'} pt-3 border-t-2 border-slate-200 dark:border-slate-800 ${newBlockClasses('t0932')}">
+            <label class="flex items-center text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-mono-time">
+              <span>Client informed of all changes before 09:50?</span>${newBadgeHTML('t0932')}
             </label>
-            <div class="grid grid-cols-2 gap-2 text-[11px]">
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="client_informed_team_${index}" value="yes" onchange="onTeamClientInformedSelect(${index}, 'yes')" ${g.clientInformed === 'yes' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+            <div class="grid grid-cols-2 gap-2.5 text-sm">
+              <label class="flex items-center space-x-2.5 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.clientInformed === 'yes')}">
+                <input type="radio" name="client_informed_team_${index}" value="yes" onchange="onTeamClientInformedSelect(${index}, 'yes')" ${g.clientInformed === 'yes' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>Yes</span>
               </label>
-              <label class="flex items-center space-x-2.5 cursor-pointer text-slate-300 hover:text-white p-2 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition">
-                <input type="radio" name="client_informed_team_${index}" value="no" onchange="onTeamClientInformedSelect(${index}, 'no')" ${g.clientInformed === 'no' ? 'checked' : ''} class="w-4 h-4 accent-cyan-400">
+              <label class="flex items-center space-x-2.5 cursor-pointer p-2.5 rounded-xl border-2 transition ${optClass(g.clientInformed === 'no')}">
+                <input type="radio" name="client_informed_team_${index}" value="no" onchange="onTeamClientInformedSelect(${index}, 'no')" ${g.clientInformed === 'no' ? 'checked' : ''} class="w-4 h-4 shrink-0 ${theme.accentRadio}">
                 <span>No</span>
               </label>
             </div>
           </div>
 
-          <!-- Start Time Readout / Selector -->
-          <div class="pt-3 border-t border-slate-800">
+          <!-- Start Time Readout -->
+          <div class="pt-3 border-t-2 border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest font-mono-time">Start Time:</span>
-              <span class="font-bold text-cyan-300 text-[11px] bg-slate-950 px-3 py-1 rounded-lg border border-slate-800 font-mono-time shadow-inner">
+              <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono-time">Start Time:</span>
+              <span class="font-black text-blue-800 dark:text-cyan-300 text-sm bg-slate-100 dark:bg-slate-950 px-3.5 py-1.5 rounded-xl border-2 border-slate-300 dark:border-slate-700 font-mono-time">
                 ${g.startTime}
               </span>
             </div>
           </div>
 
           <!-- Manager Approval Prompt (if Over ¥20,000) -->
-          <div id="mgrBox-${index}" class="${showMgrBox ? 'block' : 'hidden'} p-3 bg-slate-900/80 border ${g.approved ? 'border-emerald-500/40' : 'border-rose-500/50'} rounded-2xl shadow-lg transition-colors">
-            <span class="font-black ${g.approved ? 'text-emerald-300' : 'text-rose-300'} block text-[10px] mb-2 uppercase tracking-wide font-mono-time">Over &yen;20,000 Limit (Need Mgr Sign-Off):</span>
-            <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-[11px] font-bold">
-              <button type="button" onclick="toggleTeamManagerApproval(${index}, false)" class="flex-1 py-1.5 px-2 rounded-lg transition text-center cursor-pointer ${!g.approved ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm' : 'text-slate-400 hover:text-slate-200'}">
+          <div id="mgrBox-${index}" class="${showMgrBox ? 'block' : 'hidden'} p-3.5 bg-slate-50 dark:bg-slate-900 border-2 ${g.approved ? 'border-emerald-500' : 'border-rose-500'} rounded-2xl transition-colors">
+            <span class="font-black ${g.approved ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'} block text-xs mb-2.5 uppercase tracking-wide font-mono-time">Over &yen;20,000 Limit (Need Mgr Sign-Off):</span>
+            <div class="flex items-center bg-slate-200 dark:bg-slate-950 p-1 rounded-xl border-2 border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-black gap-1">
+              <button type="button" onclick="toggleTeamManagerApproval(${index}, false)" class="flex-1 py-2 px-2 rounded-lg transition text-center cursor-pointer ${!g.approved ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}">
                 Not Authorised
               </button>
-              <button type="button" onclick="toggleTeamManagerApproval(${index}, true)" class="flex-1 py-1.5 px-2 rounded-lg transition text-center cursor-pointer ${g.approved ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm' : 'text-slate-400 hover:text-slate-200'}">
+              <button type="button" onclick="toggleTeamManagerApproval(${index}, true)" class="flex-1 py-2 px-2 rounded-lg transition text-center cursor-pointer ${g.approved ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}">
                 Authorised
               </button>
             </div>
@@ -999,8 +1032,6 @@
       isRunning = true;
       document.getElementById('playBtnText').innerText = "Pause";
       document.getElementById('playIcon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-      document.getElementById('feedStatusPill').innerText = "Live";
-      document.getElementById('feedStatusPill').className = "text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400 font-mono-time animate-pulse";
       simInterval = setInterval(simTick, 1000);
     }
 
@@ -1009,18 +1040,35 @@
       clearInterval(simInterval);
       document.getElementById('playBtnText').innerText = "Resume";
       document.getElementById('playIcon').innerHTML = '<path d="M8 5v14l11-7z"/>';
-      document.getElementById('feedStatusPill').innerText = "Paused";
-      document.getElementById('feedStatusPill').className = "text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700 font-mono-time";
     }
 
     function setSimSpeed(speed) {
       timeMultiplier = (speed === 1) ? 1.0833 : 15;
+      const b1 = document.getElementById('speedBtn-1');
+      const b12 = document.getElementById('speedBtn-12');
+      if (speed === 1) {
+        b1.className = "bg-blue-600 text-white text-sm px-3 py-2.5 rounded-xl font-black border-2 border-blue-700 transition cursor-pointer";
+        b12.className = "bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm px-3 py-2.5 rounded-xl font-black border-2 border-slate-300 dark:border-slate-600 transition cursor-pointer";
+      } else {
+        b12.className = "bg-blue-600 text-white text-sm px-3 py-2.5 rounded-xl font-black border-2 border-blue-700 transition cursor-pointer";
+        b1.className = "bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm px-3 py-2.5 rounded-xl font-black border-2 border-slate-300 dark:border-slate-600 transition cursor-pointer";
+      }
       showToast(`Speed: ${speed}x`, 'info');
     }
 
     function toggleJumpDropdown() {
       document.getElementById('jumpMenu').classList.toggle('hidden');
     }
+
+    // Close jump menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('jumpMenu');
+      if (menu && !menu.classList.contains('hidden')) {
+        if (!e.target.closest('#jumpMenu') && !e.target.closest('button[onclick="toggleJumpDropdown()"]')) {
+          menu.classList.add('hidden');
+        }
+      }
+    });
 
     function jumpToSimTime(h, m, s = 0) {
       simSeconds = h * 3600 + m * 60 + s;
@@ -1058,11 +1106,12 @@
         // 09:05: Music Query (Distractor 1)
         if (simSeconds >= incidents.t0905.time && !incidents.t0905.triggered) {
           incidents.t0905.triggered = true;
+          latestTriggeredKey = 't0905';
           const tag = "09:05 &bull; RECEPTION AUDIO QUERY";
           const msg = "AV technician asks: What background playlist should we stream in the reception lounge as guests arrive? (Upbeat Modern Lo-Fi, Classical Piano, or Ambient?)";
-          
+
           triggerDominatingBroadcast(tag, msg, 'info');
-          addFeedItem(tag, msg, "border-cyan-500", "text-cyan-400", "bg-cyan-950/20");
+          addFeedItem(tag, msg, "border-blue-600 dark:border-cyan-400", "text-blue-900 dark:text-cyan-300", "bg-blue-50 dark:bg-cyan-950/30");
           updateAllCardsVisibility();
           showToast("09:05 Notice: Reception music query!", "info");
         }
@@ -1070,11 +1119,12 @@
         // 09:10: Catering Query
         if (simSeconds >= incidents.t0910.time && !incidents.t0910.triggered) {
           incidents.t0910.triggered = true;
+          latestTriggeredKey = 't0910';
           const tag = "09:10 &bull; CATERING SERVICE QUERY";
           const msg = "Venue catering has morning coffee ready now. Do you want coffee served inside Cedar Room at 10:00, or in the reception lounge from 09:30 for early arrivers? (No extra charge, but venue needs an immediate answer).";
-          
+
           triggerDominatingBroadcast(tag, msg, 'info');
-          addFeedItem(tag, msg, "border-cyan-500", "text-cyan-400", "bg-cyan-950/20");
+          addFeedItem(tag, msg, "border-blue-600 dark:border-cyan-400", "text-blue-900 dark:text-cyan-300", "bg-blue-50 dark:bg-cyan-950/30");
           updateAllCardsVisibility();
           showToast("09:10 Alert: Catering coffee query!", "info");
         }
@@ -1082,11 +1132,12 @@
         // 09:15: Cedar Locked -> Reveal Maple & Oak/Pine
         if (simSeconds >= incidents.t0915.time && !incidents.t0915.triggered) {
           incidents.t0915.triggered = true;
+          latestTriggeredKey = 't0915';
           const tag = "09:15 &bull; CRITICAL VENUE ERROR";
           const msg = "CRITICAL: Cedar Room is locked all morning due to a booking mistake. You must choose Maple (&yen;40,000) or Oak &amp; Pine (&yen;12,000) before 09:45!";
-          
+
           triggerDominatingBroadcast(tag, msg, 'urgent');
-          addFeedItem(tag, msg, "border-rose-500", "text-rose-400", "bg-rose-950/30");
+          addFeedItem(tag, msg, "border-rose-600 dark:border-rose-500", "text-rose-800 dark:text-rose-300", "bg-rose-50 dark:bg-rose-950/40");
           updateAllCardsVisibility();
           showToast("09:15 Alert: Cedar Room locked! New rooms unlocked.", "error");
         }
@@ -1094,11 +1145,12 @@
         // 09:22: Name Badge Layout (Distractor 3)
         if (simSeconds >= incidents.t0922.time && !incidents.t0922.triggered) {
           incidents.t0922.triggered = true;
+          latestTriggeredKey = 't0922';
           const tag = "09:22 &bull; BADGE TABLE SETUP";
           const msg = "Registration desk assistant asks: How should we lay out the badge pickup table at the entrance? (Alphabetical by Surname, Clustered by Branch Office, or Pre-assigned Mixed Bundles?)";
-          
+
           triggerDominatingBroadcast(tag, msg, 'info');
-          addFeedItem(tag, msg, "border-cyan-500", "text-cyan-400", "bg-cyan-950/20");
+          addFeedItem(tag, msg, "border-blue-600 dark:border-cyan-400", "text-blue-900 dark:text-cyan-300", "bg-blue-50 dark:bg-cyan-950/30");
           updateAllCardsVisibility();
           showToast("09:22 Notice: Badge table layout query!", "info");
         }
@@ -1106,11 +1158,12 @@
         // 09:25: Oak & Pine Technical Notice
         if (simSeconds >= incidents.t0925.time && !incidents.t0925.triggered) {
           incidents.t0925.triggered = true;
+          latestTriggeredKey = 't0925';
           const tag = "09:25 &bull; VENUE TECHNICAL NOTICE";
           const msg = "Notice from Venue: If you choose Oak & Pine (3rd Floor), the partition wall is fixed and sound cannot be shared. Each room must run its own presentation. Room 2 includes a venue facilitator, but your team must brief them on the plan.";
-          
+
           triggerDominatingBroadcast(tag, msg, 'info');
-          addFeedItem(tag, msg, "border-blue-500", "text-blue-400", "bg-blue-950/20");
+          addFeedItem(tag, msg, "border-blue-600 dark:border-blue-400", "text-blue-900 dark:text-blue-300", "bg-blue-50 dark:bg-blue-950/30");
           updateAllCardsVisibility();
           showToast("09:25 Alert: Oak & Pine AV notice!", "info");
         }
@@ -1118,11 +1171,12 @@
         // 09:30: Early Guests
         if (simSeconds >= incidents.t0930.time && !incidents.t0930.triggered) {
           incidents.t0930.triggered = true;
+          latestTriggeredKey = 't0930';
           const tag = "09:30 &bull; RECEPTION NOTICE";
           const msg = "8 early guests arrived at reception. Hand them the welcome packs now?";
-          
+
           triggerDominatingBroadcast(tag, msg, 'warning');
-          addFeedItem(tag, msg, "border-amber-500", "text-amber-400", "bg-amber-950/25");
+          addFeedItem(tag, msg, "border-amber-500", "text-amber-900 dark:text-amber-300", "bg-amber-50 dark:bg-amber-950/35");
           updateAllCardsVisibility();
           showToast("09:30 Alert: 8 early guests in lobby!", "info");
         }
@@ -1130,11 +1184,12 @@
         // 09:32: Client Request
         if (simSeconds >= incidents.t0932.time && !incidents.t0932.triggered) {
           incidents.t0932.triggered = true;
+          latestTriggeredKey = 't0932';
           const tag = "09:32 &bull; CLIENT REQUEST";
           const msg = "Client would like a summary of any changes before 09:50.";
-          
+
           triggerDominatingBroadcast(tag, msg, 'info');
-          addFeedItem(tag, msg, "border-cyan-500", "text-cyan-400", "bg-cyan-950/20");
+          addFeedItem(tag, msg, "border-blue-600 dark:border-cyan-400", "text-blue-900 dark:text-cyan-300", "bg-blue-50 dark:bg-cyan-950/30");
           updateAllCardsVisibility();
           showToast("09:32 Notice: Client request for summary!", "info");
         }
@@ -1142,11 +1197,12 @@
         // 09:35: Table Setup Dilemma (Both Venues)
         if (simSeconds >= incidents.t0935.time && !incidents.t0935.triggered) {
           incidents.t0935.triggered = true;
+          latestTriggeredKey = 't0935';
           const tag = "09:35 &bull; TABLE SETUP DILEMMA";
           const msg = "Venue tables are delayed until 10:05! All teams must choose: (1) Pay &yen;8,000 rush fee for porters to finish tables by 10:00; (2) Use chairs only (no tables) at 10:00 (&yen;0); OR (3) Delay start to 10:05 and cut 5 mins from your opening format.";
-          
+
           triggerDominatingBroadcast(tag, msg, 'warning');
-          addFeedItem(tag, msg, "border-amber-500", "text-amber-400", "bg-amber-950/25");
+          addFeedItem(tag, msg, "border-amber-500", "text-amber-900 dark:text-amber-300", "bg-amber-50 dark:bg-amber-950/35");
           updateAllCardsVisibility();
           showToast("09:35 Alert: Table setup dilemma!", "info");
         }
@@ -1154,11 +1210,12 @@
         // 09:45: Reception Crowd Surge
         if (simSeconds >= incidents.t0945.time && !incidents.t0945.triggered) {
           incidents.t0945.triggered = true;
+          latestTriggeredKey = 't0945';
           const tag = "09:45 &bull; LOBBY CROWD SURGE";
           const msg = "Shuttle bus just arrived with 10 more guests. 18 delegates are now waiting in the reception lounge, with only 9 chairs! They are asking why doors are closed. Room can open early for ¥4000 per room.";
-          
+
           triggerDominatingBroadcast(tag, msg, 'urgent');
-          addFeedItem(tag, msg, "border-rose-500", "text-rose-400", "bg-rose-950/30");
+          addFeedItem(tag, msg, "border-rose-600 dark:border-rose-500", "text-rose-800 dark:text-rose-300", "bg-rose-50 dark:bg-rose-950/40");
           updateAllCardsVisibility();
           showToast("09:45 URGENT: 18 guests in lobby! Early room opening available.", "error");
         }
@@ -1166,11 +1223,12 @@
         // 09:47: VIP Seating Protocol (Distractor 6)
         if (simSeconds >= incidents.t0947.time && !incidents.t0947.triggered) {
           incidents.t0947.triggered = true;
+          latestTriggeredKey = 't0947';
           const tag = "09:47 &bull; VIP SEATING PROTOCOL";
           const msg = "Client HR coordinator asks: Should the 4 regional branch directors be seated together at VIP Table 1, or separated across tables to encourage cross-office mixing?";
-          
+
           triggerDominatingBroadcast(tag, msg, 'warning');
-          addFeedItem(tag, msg, "border-amber-500", "text-amber-400", "bg-amber-950/25");
+          addFeedItem(tag, msg, "border-amber-500", "text-amber-900 dark:text-amber-300", "bg-amber-50 dark:bg-amber-950/35");
           updateAllCardsVisibility();
           showToast("09:47 Notice: VIP seating protocol query!", "info");
         }
@@ -1178,17 +1236,13 @@
         // 09:50: Handover & Debrief Phase
         if (simSeconds >= incidents.t0950.time && !incidents.t0950.triggered) {
           incidents.t0950.triggered = true;
+          latestTriggeredKey = 't0950';
           const tag = "09:50 &bull; FINAL HANDOVER & REVIEW";
           const msg = "Time is up! Confirm your final decisions.";
-          
+
           triggerDominatingBroadcast(tag, msg, 'info');
-          addFeedItem(tag, msg, "border-emerald-500", "text-emerald-400", "bg-emerald-950/25");
-          const badge = document.getElementById('gridStatusBadge');
-          if (badge) {
-            badge.innerText = "Debrief Phase (Hold Expired)";
-            badge.className = "text-xs font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500 font-mono-time animate-pulse shadow-md";
-          }
-          
+          addFeedItem(tag, msg, "border-emerald-600 dark:border-emerald-400", "text-emerald-900 dark:text-emerald-300", "bg-emerald-50 dark:bg-emerald-950/35");
+
           // Show the Compare Button if more than 1 team is active
           const compareBtn = document.getElementById('compareBtn');
           if (compareBtn && totalGroups > 1) {
@@ -1202,19 +1256,30 @@
       }
     }
 
-    function addFeedItem(tag, message, borderCol, tagCol, bgCol = "bg-slate-900/80") {
+    function addFeedItem(tag, message, borderCol, tagCol, bgCol = "bg-slate-50 dark:bg-slate-900") {
       const feed = document.getElementById('incidentContainer');
       if (!feed) return;
+
+      // Remove LATEST UPDATE badge and tone down previous items
+      feed.querySelectorAll('.latest-badge').forEach(el => el.remove());
+      feed.querySelectorAll('.feed-item').forEach(el => {
+        el.classList.remove('shadow-md', 'border-l-8');
+        el.classList.add('border-l-4', 'opacity-80');
+      });
+
       const item = document.createElement('div');
-      item.className = `p-4 rounded-2xl ${bgCol} border-l-4 ${borderCol} border border-slate-700/80 shadow-lg text-xs sm:text-sm transition-all duration-300`;
+      item.className = `feed-item p-5 rounded-2xl ${bgCol} border-l-8 ${borderCol} border-2 border-slate-300 dark:border-slate-700 shadow-md text-base sm:text-lg transition-all duration-300`;
       item.innerHTML = `
-        <div class="flex items-center justify-between text-xs mb-2">
-          <span class="font-extrabold ${tagCol} uppercase tracking-wider flex items-center gap-1.5">
-            <span>⚡</span> ${tag}
-          </span>
-          <span class="text-slate-400 font-mono-time text-[10px] bg-slate-950 px-2 py-0.5 rounded border border-slate-800">${formatTime(simSeconds)}</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="latest-badge bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider">LATEST UPDATE</span>
+            <span class="font-black ${tagCol} uppercase tracking-wider text-sm sm:text-base flex items-center gap-1.5">
+              <span>⚡</span> ${tag}
+            </span>
+          </div>
+          <span class="text-slate-700 dark:text-slate-300 font-mono-time text-xs sm:text-sm font-bold bg-white dark:bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700">${formatTime(simSeconds)}</span>
         </div>
-        <p class="text-slate-200 leading-relaxed">${message}</p>
+        <p class="text-slate-900 dark:text-slate-100 leading-relaxed font-semibold">${message}</p>
       `;
       feed.insertBefore(item, feed.firstChild);
       feed.scrollTop = 0;
@@ -1227,18 +1292,18 @@
       const overlay = document.getElementById('compareOverlay');
       const thead = document.getElementById('compareTableHead');
       const tbody = document.getElementById('compareTableBody');
-      
+
       // Build Header
-      let thHTML = `<tr><th class="p-3 text-slate-400 font-black uppercase tracking-wider border-b border-slate-700 w-1/5 bg-slate-900/50">Decision Area</th>`;
-      for(let i=0; i<totalGroups; i++) {
-        thHTML += `<th class="p-3 text-cyan-400 font-black uppercase tracking-wider border-b border-slate-700">${groupData[i].name}</th>`;
+      let thHTML = `<tr><th class="p-4 text-slate-700 dark:text-slate-300 font-black uppercase tracking-wider border-b-2 border-slate-300 dark:border-slate-700 w-1/5 bg-slate-100 dark:bg-slate-900">Decision Area</th>`;
+      for (let i = 0; i < totalGroups; i++) {
+        thHTML += `<th class="p-4 border-b-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70"><span class="px-3 py-1 rounded-lg font-black text-sm sm:text-base ${teamThemes[i].pill}">${groupData[i].name}</span></th>`;
       }
       thHTML += `</tr>`;
       thead.innerHTML = thHTML;
 
-      // Dictionary to map raw JSON values to clean readable text
+      // Dictionary to map raw JSON values to clean readable text (verbatim)
       const mapVal = (val) => {
-        if (!val || val === 'none' || val === 'unselected') return '<span class="text-slate-500 italic">-</span>';
+        if (!val || val === 'none' || val === 'unselected') return '<span class="text-slate-400 dark:text-slate-500 italic">-</span>';
         const dict = {
           'standard': 'Standard (¥0)', 'vip': 'VIP (+¥9,000)',
           'formal': 'Formal Welcome', 'interactive': 'Speed-Networking',
@@ -1246,7 +1311,7 @@
           'cedar': 'Cedar Room (¥0)', 'maple': 'Maple Hall (+¥40,000)', 'oakpine': 'Oak & Pine (+¥12,000)',
           'lounge': 'Lounge from 09:30', 'room': 'In-Room at 10:00',
           'alpha': 'Alphabetical', 'branch': 'By Branch Office', 'mixed': 'Mixed Bundles',
-          'yes': '<span class="text-emerald-400 font-bold">Yes</span>', 'no': '<span class="text-slate-400">No</span>',
+          'yes': '<span class="text-emerald-700 dark:text-emerald-400 font-black">Yes</span>', 'no': '<span class="text-slate-500 dark:text-slate-400 font-semibold">No</span>',
           'rush': 'Rush Fee (+¥8,000)', 'chairs': 'Chairs Only (¥0)', 'delay': 'Delay to 10:05',
           'speech': 'Cut Welcome Speech', 'intros': 'Cut Table Intros', 'networking': 'Cut Networking',
           'head': 'VIP Head Table', 'dispersed': 'Dispersed Seating'
@@ -1254,7 +1319,7 @@
         return dict[val] || val;
       };
 
-      // Define rows to compare
+      // Define rows to compare (verbatim)
       const rows = [
         { label: "Welcome Pack", key: "pack" },
         { label: "Opening Format", key: "opening" },
@@ -1263,35 +1328,35 @@
         { label: "Coffee Service", key: "coffee" },
         { label: "Badge Layout", key: "badgeLayout" },
         { label: "Give Early Packs?", key: "earlyPacks" },
-        { label: "Table Setup Solution", key: "mapleSolution", condition: (g) => (g.room === 'maple' || g.room === 'oakpine') ? mapVal(g.mapleSolution) : '<span class="text-slate-500 italic">-</span>' },
-        { label: "Opening Cut Made", key: "openingCut", condition: (g) => g.mapleSolution === 'delay' ? mapVal(g.openingCut) : '<span class="text-slate-500 italic">-</span>' },
+        { label: "Table Setup Solution", key: "mapleSolution", condition: (g) => (g.room === 'maple' || g.room === 'oakpine') ? mapVal(g.mapleSolution) : '<span class="text-slate-400 dark:text-slate-500 italic">-</span>' },
+        { label: "Opening Cut Made", key: "openingCut", condition: (g) => g.mapleSolution === 'delay' ? mapVal(g.openingCut) : '<span class="text-slate-400 dark:text-slate-500 italic">-</span>' },
         { label: "Open Early at 09:45?", key: "openRoom" },
         { label: "VIP Seating Logic", key: "vipSeating" },
         { label: "Client Informed?", key: "clientInformed" },
-        { label: "Final Start Time", key: "startTime", condition: (g) => `<span class="text-cyan-300 font-mono-time font-bold">${g.startTime}</span>` },
-        { label: "Total Extra Cost", key: "cost", condition: (g) => `<span class="${g.cost > 20000 ? 'text-rose-400 font-bold' : 'text-slate-200'}">¥${g.cost.toLocaleString()}</span>` },
-        { label: "Manager Approved?", key: "approved", condition: (g) => g.cost > 20000 ? (g.approved ? '<span class="text-emerald-400 font-bold">Yes</span>' : '<span class="text-rose-400 font-bold">No</span>') : '<span class="text-cyan-500 text-xs">Not Required</span>' }
+        { label: "Final Start Time", key: "startTime", condition: (g) => `<span class="text-blue-700 dark:text-cyan-300 font-mono-time font-black">${g.startTime}</span>` },
+        { label: "Total Extra Cost", key: "cost", condition: (g) => `<span class="${g.cost > 20000 ? 'text-rose-700 dark:text-rose-400 font-black' : 'text-slate-900 dark:text-slate-100 font-bold'}">¥${g.cost.toLocaleString()}</span>` },
+        { label: "Manager Approved?", key: "approved", condition: (g) => g.cost > 20000 ? (g.approved ? '<span class="text-emerald-700 dark:text-emerald-400 font-black">Yes</span>' : '<span class="text-rose-700 dark:text-rose-400 font-black">No</span>') : '<span class="text-blue-700 dark:text-cyan-400 text-xs sm:text-sm font-bold">Not Required</span>' }
       ];
 
       // Generate Table Body with Row-Level Click Interactions
       let tbHTML = '';
       rows.forEach(r => {
         let rowValues = [];
-        // Capture answers for all active groups
-        for(let i=0; i<totalGroups; i++) {
+        for (let i = 0; i < totalGroups; i++) {
           rowValues.push({
             team: groupData[i].name,
+            teamIdx: i,
             val: r.condition ? r.condition(groupData[i]) : mapVal(groupData[i][r.key])
           });
         }
-        
+
         let encodedData = encodeURIComponent(JSON.stringify(rowValues));
-        
-        tbHTML += `<tr class="hover:bg-slate-800/60 transition cursor-pointer group" onclick="openFocusModal('${r.label}', '${encodedData}')">
-          <td class="p-3 font-bold text-slate-300 border-r border-slate-800/60 bg-slate-900/30 group-hover:bg-cyan-950/40 group-hover:text-cyan-300 transition">${r.label}</td>`;
-          
+
+        tbHTML += `<tr class="hover:bg-blue-50 dark:hover:bg-slate-800/80 transition cursor-pointer group" onclick="openFocusModal('${r.label}', '${encodedData}')">
+          <td class="p-4 font-black text-slate-800 dark:text-slate-200 border-r-2 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 group-hover:bg-blue-100 dark:group-hover:bg-cyan-950/60 group-hover:text-blue-900 dark:group-hover:text-cyan-300 transition">${r.label}</td>`;
+
         rowValues.forEach(item => {
-          tbHTML += `<td class="p-3 text-slate-200 border-r border-slate-800/60 last:border-0 group-hover:bg-cyan-900/20 transition">${item.val}</td>`;
+          tbHTML += `<td class="p-4 text-slate-900 dark:text-slate-100 font-semibold border-r-2 border-slate-200 dark:border-slate-800 last:border-0 transition">${item.val}</td>`;
         });
         tbHTML += `</tr>`;
       });
@@ -1304,6 +1369,7 @@
 
     function closeCompareModal() {
       const overlay = document.getElementById('compareOverlay');
+      if (!overlay) return;
       overlay.classList.remove('opacity-100', 'scale-100');
       overlay.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
     }
@@ -1313,29 +1379,29 @@
        ========================================================== */
     function openFocusModal(label, encodedData) {
       document.getElementById('focusDecisionArea').innerText = label;
-      
+
       const data = JSON.parse(decodeURIComponent(encodedData));
       const grid = document.getElementById('focusGrid');
-      
-      // Determine layout based on active team count
+
       let colClass = "grid-cols-1";
       if (data.length === 2) colClass = "md:grid-cols-2";
       if (data.length === 3) colClass = "md:grid-cols-3";
       if (data.length === 4) colClass = "md:grid-cols-2 xl:grid-cols-4";
-      
-      grid.className = `w-full grid gap-4 sm:gap-6 mt-2 ${colClass}`;
-      
+
+      grid.className = `w-full grid gap-5 sm:gap-6 mt-2 ${colClass}`;
+
       let gridHTML = '';
-      data.forEach(item => {
+      data.forEach((item, idx) => {
+        const theme = teamThemes[item.teamIdx ?? idx];
         gridHTML += `
-          <div class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-center items-center shadow-lg transition-transform hover:scale-105 hover:border-cyan-500/50">
-            <span class="text-cyan-400 font-black tracking-[0.2em] uppercase text-xs sm:text-sm mb-4 block bg-cyan-950/40 px-4 py-1.5 rounded-full border border-cyan-500/30">${item.team}</span>
-            <span class="text-white text-xl sm:text-3xl font-bold tracking-tight leading-tight">${item.val}</span>
+          <div class="bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 border-t-4 ${theme.topBorder} rounded-3xl p-6 sm:p-8 flex flex-col justify-center items-center shadow-md">
+            <span class="px-4 py-1.5 rounded-full font-black tracking-[0.15em] uppercase text-sm sm:text-base mb-5 block ${theme.pill}">${item.team}</span>
+            <span class="text-slate-950 dark:text-white text-2xl sm:text-4xl font-black tracking-tight leading-tight">${item.val}</span>
           </div>
         `;
       });
       grid.innerHTML = gridHTML;
-      
+
       const overlay = document.getElementById('focusOverlay');
       overlay.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
       overlay.classList.add('opacity-100', 'scale-100');
@@ -1343,6 +1409,7 @@
 
     function closeFocusModal() {
       const overlay = document.getElementById('focusOverlay');
+      if (!overlay) return;
       overlay.classList.remove('opacity-100', 'scale-100');
       overlay.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
     }
